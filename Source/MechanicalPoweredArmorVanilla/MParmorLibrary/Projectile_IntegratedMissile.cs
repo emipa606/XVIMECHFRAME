@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Verse;
 
@@ -9,9 +10,9 @@ public class Projectile_IntegratedMissile : Projectile_Explosive
 {
     private static readonly int subMissileCount = 3;
 
-    public static readonly float range = 14.9f;
+    private static readonly float range = 14.9f;
 
-    public static bool InHorDistOf(Vector3 Loc, Vector3 otherLoc, float maxDist)
+    private static bool InHorDistOf(Vector3 Loc, Vector3 otherLoc, float maxDist)
     {
         var num = Loc.x - otherLoc.x;
         var num2 = Loc.z - otherLoc.z;
@@ -21,12 +22,10 @@ public class Projectile_IntegratedMissile : Projectile_Explosive
     protected override void Explode()
     {
         var list = new List<Building>();
-        foreach (var item in Map.listerBuildings.allBuildingsColonist)
+        foreach (var item in Map.listerBuildings.allBuildingsColonist.Where(item =>
+                     InHorDistOf(item.DrawPos, DrawPos, 14.9f)))
         {
-            if (InHorDistOf(item.DrawPos, DrawPos, 14.9f))
-            {
-                list.Add(item);
-            }
+            list.Add(item);
         }
 
         for (var num = subMissileCount; num > 0; num--)
@@ -51,7 +50,7 @@ public class Projectile_IntegratedMissile : Projectile_Explosive
         base.Explode();
     }
 
-    public void ShotSubMissile(LocalTargetInfo currentTarget)
+    private void ShotSubMissile(LocalTargetInfo currentTarget)
     {
         var xFMParmor_SubMissile = ThingDefOf.XFMParmor_SubMissile;
         var shootLine = new ShootLine(ExactPosition.ToIntVec3(), currentTarget.Cell);

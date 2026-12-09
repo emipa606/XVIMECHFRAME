@@ -6,7 +6,7 @@ namespace MParmorLibrary;
 
 public class JobDriver_ReturnToCarrier : JobDriver
 {
-    protected Pawn Target => job.targetA.Thing as Pawn;
+    private Pawn Target => job.targetA.Thing as Pawn;
 
     public override bool TryMakePreToilReservations(bool errorOnFailed)
     {

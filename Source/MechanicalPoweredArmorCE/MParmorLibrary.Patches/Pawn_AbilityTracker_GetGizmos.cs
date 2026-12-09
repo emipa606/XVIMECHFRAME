@@ -8,7 +8,7 @@ namespace MParmorLibrary.Patches;
 [HarmonyPatch(typeof(Pawn_AbilityTracker), nameof(Pawn_AbilityTracker.GetGizmos))]
 public static class Pawn_AbilityTracker_GetGizmos
 {
-    private static void Postfix(Pawn_AbilityTracker __instance, ref IEnumerable<Gizmo> __result)
+    public static void Postfix(Pawn_AbilityTracker __instance, ref IEnumerable<Gizmo> __result)
     {
         if (PatchMain.CheckPawnIsInMParmor(__instance.pawn, out _))
         {

@@ -11,16 +11,16 @@ namespace MParmorLibrary;
 
 public class Verb_Sweep : Verb
 {
-    public readonly List<IntVec3> resultCache = [];
+    private readonly List<IntVec3> resultCache = [];
 
-    public float angleCache;
-    public IntVec3 casterCache;
+    private float angleCache;
+    private IntVec3 casterCache;
 
     public float radiusCache;
 
-    public Vector3 targetCache;
+    private Vector3 targetCache;
 
-    public SkillObject Skill => DirectOwner as SkillObject;
+    private SkillObject Skill => DirectOwner as SkillObject;
 
     public override float EffectiveRange => verbProps.range;
 
@@ -96,7 +96,8 @@ public class Verb_Sweep : Verb
         return true;
     }
 
-    public List<IntVec3> GetSectorCells(Vector3 target, float radius, float angle, Func<IntVec3, bool> predicate = null)
+    private List<IntVec3> GetSectorCells(Vector3 target, float radius, float angle,
+        Func<IntVec3, bool> predicate = null)
     {
         if (CasterPawn.Position == casterCache && target == targetCache && angleCache == angle && radiusCache == radius)
         {
@@ -130,12 +131,12 @@ public class Verb_Sweep : Verb
         return list2;
     }
 
-    public virtual List<Pawn> GetTargets(IntVec3 intVec3)
+    protected virtual List<Pawn> GetTargets(IntVec3 intVec3)
     {
         return Caster.Map.mapPawns.AllPawnsSpawned.Where(x => IsTargets(x, intVec3)).ToList();
     }
 
-    public virtual bool IsTargets(Pawn pawn, IntVec3 intVec3)
+    protected virtual bool IsTargets(Pawn pawn, IntVec3 intVec3)
     {
         return ToolsLibrary_MParmorOnly.IsUnfriendly(pawn, CasterPawn) &&
                ToolsLibrary.IsInSector(caster.DrawPos, pawn.DrawPos, EffectiveRange,

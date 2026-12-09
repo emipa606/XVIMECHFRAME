@@ -10,7 +10,7 @@ namespace MParmorLibrary.Patches;
     typeof(CellRect), typeof(Predicate<IntVec3>), typeof(List<Thing>))]
 public static class GenLeaving_DoLeavingsFor
 {
-    private static bool Prefix(Thing diedThing, Map map, CellRect leavingsRect, DestroyMode mode)
+    public static bool Prefix(Thing diedThing, Map map, CellRect leavingsRect, DestroyMode mode)
     {
         if (!GenLeaving.CanBuildingLeaveResources(diedThing, mode) ||
             diedThing is not MParmorWreckage && diedThing is not MParmorBuilding)

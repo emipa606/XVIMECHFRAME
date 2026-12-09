@@ -55,6 +55,7 @@ public class Gizmo_MParmorGUI : Gizmo
             {
                 shieldStatusText = "XFMParmor_Gizmo_MParmor_H".TranslateSimple();
             }
+
             tip.text += shieldStatusText;
             tip.text += "\n";
             ref var text3 = ref tip.text;

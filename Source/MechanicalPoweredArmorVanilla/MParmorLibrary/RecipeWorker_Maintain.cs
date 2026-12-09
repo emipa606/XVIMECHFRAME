@@ -7,7 +7,7 @@ public abstract class RecipeWorker_Maintain : RecipeWorker
 {
     public abstract void Maintain(MParmorBuilding building, List<Thing> ingredients);
 
-    public static IEnumerable<ThingDefCountClass> GetIngredients(List<Thing> ingredients)
+    protected static IEnumerable<ThingDefCountClass> GetIngredients(List<Thing> ingredients)
     {
         foreach (var x in ingredients)
         {

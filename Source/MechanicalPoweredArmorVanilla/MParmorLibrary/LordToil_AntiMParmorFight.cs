@@ -84,11 +84,8 @@ public class LordToil_AntiMParmorFight : LordToil
 
     private void CheckTarget()
     {
-        if (Data.driver is not { Spawned: true })
-        {
-            UpdateAllDuties();
-        }
-        else if (lord.ticksInToil % 600 == 0 && (Data.driver is not Pawn pawn || !pawn.GetMParmorCore()))
+        if (Data.driver is not { Spawned: true } ||
+            lord.ticksInToil % 600 == 0 && (Data.driver is not Pawn pawn || !pawn.GetMParmorCore()))
         {
             UpdateAllDuties();
         }
@@ -177,7 +174,7 @@ public class LordToil_AntiMParmorFight : LordToil
         }
 
         var mParmor = ToolsLibrary_MParmorOnly.GetMParmor(Map);
-        return mParmor.First().Wearer;
+        return mParmor[0].Wearer;
     }
 
     private bool TryGetOrginDriver(out Thing thing)

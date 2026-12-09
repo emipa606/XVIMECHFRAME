@@ -11,22 +11,22 @@ namespace MParmorLibrary;
 
 public class Verb_SectorDetermine : Verb_CastBase
 {
-    public static IntVec3 casterCache;
+    protected static IntVec3 casterCache;
 
-    public static float angleCache;
+    protected static float angleCache;
 
     public static float radiusCache;
 
-    public static Vector3 targetCache;
+    protected static Vector3 targetCache;
 
-    public static readonly List<IntVec3> resultCache = new();
+    protected static readonly List<IntVec3> resultCache = [];
 
-    public SkillObject Skill => DirectOwner as SkillObject;
+    protected SkillObject Skill => DirectOwner as SkillObject;
 
     public override void DrawHighlight(LocalTargetInfo target)
     {
         base.DrawHighlight(target);
-        if (!(target != null))
+        if (target == null)
         {
             return;
         }
@@ -53,7 +53,7 @@ public class Verb_SectorDetermine : Verb_CastBase
         return true;
     }
 
-    public virtual List<IntVec3> GetSectorCells(Vector3 target, float radius, float angle,
+    protected virtual List<IntVec3> GetSectorCells(Vector3 target, float radius, float angle,
         Func<IntVec3, bool> predicate = null)
     {
         if (CasterPawn.Position == casterCache && target == targetCache && angleCache == angle && radiusCache == radius)

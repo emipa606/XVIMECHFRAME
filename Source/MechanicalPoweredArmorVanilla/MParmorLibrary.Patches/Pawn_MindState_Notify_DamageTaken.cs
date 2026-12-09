@@ -10,7 +10,7 @@ public static class Pawn_MindState_Notify_DamageTaken
 {
     private static readonly List<Pawn> pawns = [];
 
-    private static void Postfix(DamageInfo dinfo, Pawn_MindState __instance)
+    public static void Postfix(DamageInfo dinfo, Pawn_MindState __instance)
     {
         var pawn = __instance.pawn;
         if (pawn.Faction == null || !pawn.Spawned)

@@ -16,7 +16,7 @@ public static class GenAiSystem
         return map.mapPawns.AllPawnsSpawned.Where(x => CanBeATarget(x, host, distance, canDown, mustCanReach)).ToList();
     }
 
-    public static bool CanBeATarget(Pawn target, Pawn host, float? distance = null, bool canDown = false,
+    private static bool CanBeATarget(Pawn target, Pawn host, float? distance = null, bool canDown = false,
         bool mustCanReach = true)
     {
         return host.HostileTo(target) && (canDown || !target.Downed) &&
@@ -43,7 +43,7 @@ public static class GenAiSystem
         }
 
         cache.SortBy(coreE => ToolsLibrary.GetDistance(coreE.Wearer.Position, pawn.Position));
-        core = cache.First();
+        core = cache[0];
         return true;
     }
 

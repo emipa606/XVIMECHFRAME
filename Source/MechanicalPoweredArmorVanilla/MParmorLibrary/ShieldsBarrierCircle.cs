@@ -45,7 +45,7 @@ public class ShieldsBarrierCircle : ShieldObstacle, IIntercept
         base.DeSpawn(mode);
     }
 
-    public virtual void ShowImpectFleck(Vector3 drawPos, float amout)
+    protected virtual void ShowImpectFleck(Vector3 drawPos, float amout)
     {
         RimWorld.SoundDefOf.EnergyShield_AbsorbDamage.PlayOneShot(new TargetInfo(drawPos.ToIntVec3(), Map));
         MakeFlecks(drawPos, amout);

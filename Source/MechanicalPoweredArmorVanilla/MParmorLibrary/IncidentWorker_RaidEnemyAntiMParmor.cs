@@ -7,13 +7,8 @@ public class IncidentWorker_RaidEnemyAntiMParmor : IncidentWorker_RaidEnemy
 {
     protected override bool CanFireNowSub(IncidentParms parms)
     {
-        if (parms.target is Map map && (ToolsLibrary_MParmorOnly.GetMParmorBuilding(map).Count != 0 ||
-                                        ToolsLibrary_MParmorOnly.GetMParmor(map).Count != 0))
-        {
-            return true;
-        }
-
-        return false;
+        return parms.target is Map map && (ToolsLibrary_MParmorOnly.GetMParmorBuilding(map).Count != 0 ||
+                                           ToolsLibrary_MParmorOnly.GetMParmor(map).Count != 0);
     }
 
     protected virtual bool FactionCanBeGroupSource(Faction f, Map map, bool desperate = false)

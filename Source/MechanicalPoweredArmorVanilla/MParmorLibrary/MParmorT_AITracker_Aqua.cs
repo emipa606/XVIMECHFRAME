@@ -6,7 +6,7 @@ namespace MParmorLibrary;
 
 public class MParmorT_AITracker_Aqua : MParmorT_AITracker
 {
-    public bool IsLong => core.Wearer.equipment.Primary.def == ThingDefOf.XFMParmor_Weapon_AquaB;
+    private bool IsLong => core.Wearer.equipment.Primary.def == ThingDefOf.XFMParmor_Weapon_AquaB;
 
     public override void Tick()
     {

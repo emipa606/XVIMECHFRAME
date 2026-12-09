@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using CombatExtended;
 using HarmonyLib;
 using RimWorld;
@@ -10,17 +11,10 @@ namespace MParmorLibrary.Patches;
 [HarmonyPatch(typeof(CompSuppressable), nameof(CompSuppressable.AddSuppression))]
 public static class CompSuppressable_AddSuppression
 {
-    private static bool Prefix(CompSuppressable __instance)
+    public static bool Prefix(CompSuppressable __instance)
     {
         IEnumerable<Apparel> enumerable = (__instance.parent as Pawn)?.apparel?.WornApparel;
-        foreach (var item in enumerable ?? [])
-        {
-            if (item is IAntiSuppressable { CanAntiSuppressable: not false })
-            {
-                return false;
-            }
-        }
-
-        return true;
+        return enumerable != null &&
+               enumerable.Any(item => item is IAntiSuppressable { CanAntiSuppressable: not false });
     }
 }

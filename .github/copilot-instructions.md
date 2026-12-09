@@ -1,49 +1,50 @@
-# XVI-MECHFRAME (Continued) - GitHub Copilot Instructions
+# GitHub Copilot Instructions for XVI-MECHFRAME (Continued)
 
 ## Mod Overview and Purpose
-XVI-MECHFRAME (Continued) is a comprehensive mod for RimWorld, aimed at enhancing the battlefield experience by introducing manned mechanical combat armor frames, known as mechframes. These powerful units bring unique weaponry and abilities, offering strategic depth and protection for your colony. Players are encouraged to place this mod as forward in the mod list as possible to ensure compatibility.
+XVI-MECHFRAME (Continued) is an update to the andery233xjs mod, adding a new kind of manned mechanical combat armor to RimWorld. This mechframe dominates the battlefield with its unique weapon and skillset, providing protection to your colony. The mod introduces several features such as automatic assembly, electric fuel, survivability, weaponry, and intelligent combat capabilities.
 
 ## Key Features and Systems
-- **Mechframe Assembly**: Automated construction via assembly bays connected to an assembly nexus, reducing manual crafting time.
-- **Fuel System**: Mechframes operate on electricity and can be charged or have their batteries replaced.
-- **Survivability**: Equipped with regenerating shields and non-regenerating armor panels that require repairs.
-- **Weaponry**: Each mechframe comes with a model-specific heavy weapon.
-- **Skill Set**: Special abilities for battlefield impact, with optional settings for no friendly fire.
-- **Intelligent Combat**: Assisted combat mode allows autonomous fighting, reducing micromanagement.
-- **Modular Upgrades**: Enhance mechframes with additional abilities through upgrades.
-- **Unique Threats**: Mechframes attract mech crushers, advanced enemies with tailored weapons and tactics.
-- **Built-in Compatibility**: Native support for Combat Extended.
+- **Assembly System**: Mechframes are constructed automatically via assembly bays connected to an assembly nexus.
+- **Fuel System**: Mechframes run on electricity, which can be charged at the assembly bay or replenished by replacing rechargeable batteries.
+- **Survivability**: Mechframes are protected by a regenerating shield and non-regenerating armor panels that need repair when damaged.
+- **Weaponry**: Each mechframe model has a heavy weapon equipped automatically.
+- **Skill Set**: Mechframes have special capabilities that can impact the battlefield.
+- **Intelligent Combat**: Mechframe pilots can fight autonomously if assisted combat is toggled on.
+- **Modular Upgrades**: Additional abilities can be added through certain upgrades.
 
 ## Coding Patterns and Conventions
-- **C# Conventions**: Follow standard C# coding practices, ensuring readability and maintainability.
-- **XML Management**: Leverage RimWorld's XML structure for defining game objects, incidents, and attributes.
+- **Harmony Patching**: The mod extensively uses Harmony for patching RimWorld's core code to integrate new features and behaviors.
+- **XML Definitions**: XML files are used to define various aspects of the mod, such as damage definitions, incidents, and job definitions.
+- **C# Code**: C# files contain the implementation of new features, including patches, utility functions, and custom behavior.
 
 ## XML Integration
-- **Defining Objects**: Utilize XML files to define various game elements such as DamageDef, ThingDef, and IncidentDef.
-- **Path Utilization**: Access relevant files for modifications and extensions accurately, adhering to RimWorld's file structure.
+The mod uses XML definitions to integrate new elements into RimWorld. Key XML files include:
+- `DamageDef.xml`: Defines new damage types.
+- `DataLibrary.xml`: Contains data definitions for the mechframe.
+- `Incidents.xml`: Defines new incidents and letters related to the mechframe.
+- `JobDefAntiMParmor.xml`: Defines job definitions for mechframe-specific tasks.
+- `JobDefs.xml`: Contains general job definitions.
 
 ## Harmony Patching
-- **Harmony Usage**: Employ Harmony patches to modify game behavior without altering original game code.
-- **Patch Types**: Use Prefix and Postfix methods for pre- and post-execution changes in game logic.
-- - Examples include patches for work tables, projectile collisions, and faction adjustments.
+Harmony patching is a crucial part of the mod, allowing it to extend and modify existing RimWorld behavior. Key patches include:
+- `CompSuppressable_AddSuppression.cs`: Modifies the suppression system for mechframes.
+- `BackCompatibility_FactionManagerPostLoadInit.cs`: Ensures backward compatibility with existing factions.
+- `Game_ExposeSmallComponents.cs`: Exposes small components for serialization.
+- `Building_WorkTable_UsableForBillsAfterFueling.cs`: Allows work tables to be used for bills after fueling.
+- `GenLeaving_DoLeavingsFor.cs`: Modifies resource dropping behavior.
 
 ## Suggestions for Copilot
-1. **Code Generation**: Assist with writing C# hooks such as Harmony patches, ensuring they align with existing function signatures.
-2. **XML Definition**: Aid in generating comprehensive XML defs for new game components and incident scenarios.
-3. **Intelligent Autocomplete**: Use completion suggestions to follow established modding conventions and RimWorld-specific methodologies.
-4. **Error Management**: Automatically suggest error-checking mechanisms based on Harmony usage and XML loading practices.
-5. **Documentation Assistance**: Provide comments and documentation lines in both C# and XML files, enhancing code clarity.
+- **XML Generation**: Assist in creating new XML definitions for additional mechframe features or upgrades.
+- **Patch Implementation**: Help in implementing new Harmony patches for additional behaviors or fixes.
+- **Feature Development**: Suggest and assist in the development of new features, such as additional mechframe models or combat skills.
+- **Code Refactoring**: Propose improvements to existing C# code for better readability and performance.
 
 ## Additional Information
-- **Potential for Expansion**: The mod's design allows for potential third-party add-ons; contact the author for integration guidelines.
-- **Error Handling**: Community support available via Discord for troubleshooting, with suggestions to isolate issues by toggling other mods.
+- **Compatibility**: The mod is mid-save compatible and requires the brrainz.harmony dependency.
+- **Development Team**: The mod was developed by a team including a project lead, programmer, artists, and translators.
+- **Feedback and Support**: For best support, use the Discord channel for error reporting. Always provide logs using the Log Uploader.
 
-## Contact and Credits
-- Leading Development Team: Project Lead and Programmer - 旋风, Artists - 青叶, Bill Doors, and others.
-- For translation or contribution inquiries, please reach out to the authors. Proper credits will be attributed as applicable.
-
-
-This `.github/copilot-instructions.md` file provides comprehensive information to facilitate the development and expansion of the XVI-MECHFRAME (Continued) mod, ensuring consistent code practices while leveraging the power of GitHub Copilot and Harmony.
+By following these guidelines and utilizing GitHub Copilot, contributors can effectively enhance and maintain the XVI-MECHFRAME (Continued) mod.
 
 ## Project Solution Guidelines
 - Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
@@ -54,7 +55,17 @@ This `.github/copilot-instructions.md` file provides comprehensive information t
 - For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
 
 
+## Temporary files
+
+- Do not create temporary files, build output, test artifacts, or Copilot session
+  folders inside the mod root.
+- Store temporary artifacts under `%USERPROFILE%\CopilotTemp\[modname]`.
+- Direct build and test output there as well, without changing project settings.
+- Clean up task-specific temporary artifacts when finished.
+
 ## Hard rules (must follow)
 - Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
 - Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
+- When mentioning SonarQube issues, automatically use the SonarQube MCP service to fetch and address issues instead of making inferred fixes without querying SonarQube first.
+- When mentioning the rimworld log, automatically use the Rimworld MCP service to fetch the log.
 

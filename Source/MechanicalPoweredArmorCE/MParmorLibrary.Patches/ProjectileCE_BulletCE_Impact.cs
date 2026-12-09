@@ -10,7 +10,7 @@ namespace MParmorLibrary.Patches;
 [HarmonyPatch(typeof(BulletCE), nameof(BulletCE.Impact), typeof(Thing))]
 public static class ProjectileCE_BulletCE_Impact
 {
-    private static bool Prefix(ProjectileCE __instance, Thing hitThing)
+    public static bool Prefix(ProjectileCE __instance, Thing hitThing)
     {
         if (hitThing is Pawn pawn)
         {

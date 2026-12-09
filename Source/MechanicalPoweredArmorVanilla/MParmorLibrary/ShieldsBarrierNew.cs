@@ -57,7 +57,7 @@ public class ShieldsBarrierNew : ShieldObstacle
         base.Destroy(mode);
     }
 
-    public virtual void ShowImpectFleck(Vector3 drawPos, float amout)
+    protected virtual void ShowImpectFleck(Vector3 drawPos, float amout)
     {
         RimWorld.SoundDefOf.EnergyShield_AbsorbDamage.PlayOneShot(new TargetInfo(drawPos.ToIntVec3(), Map));
         MakeFlecks(drawPos, amout);
@@ -83,7 +83,7 @@ public class ShieldsBarrierNew : ShieldObstacle
         }
     }
 
-    public static List<IntVec3> GetCellsInSheild(Rot4 rot)
+    private static List<IntVec3> GetCellsInSheild(Rot4 rot)
     {
         if (rot == Rot4.East || rot == Rot4.West)
         {

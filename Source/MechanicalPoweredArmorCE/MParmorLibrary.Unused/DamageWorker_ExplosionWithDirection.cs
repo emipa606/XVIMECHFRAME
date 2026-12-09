@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -48,12 +49,10 @@ public class DamageWorker_ExplosionWithDirection : DamageWorker_AddInjury
 
         var list = new List<IntVec3>();
         foreach (var item in base.ExplosionCellsToHit(center, map, radius, needLOSToCell1, needLOSToCell2,
-                     affectedAngle))
+                     affectedAngle).Where(item => ToolsLibrary.IsInSector(center.ToVector3Shifted(),
+                     item.ToVector3Shifted(), direction.Value, angle)))
         {
-            if (ToolsLibrary.IsInSector(center.ToVector3Shifted(), item.ToVector3Shifted(), direction.Value, angle))
-            {
-                list.Add(item);
-            }
+            list.Add(item);
         }
 
         direction = null;

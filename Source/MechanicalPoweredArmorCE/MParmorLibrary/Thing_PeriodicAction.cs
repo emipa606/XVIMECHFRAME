@@ -6,11 +6,11 @@ public class Thing_PeriodicAction : ThingWithComps
 {
     private int spawnTick;
 
-    public virtual int Cycle => 60;
+    protected virtual int Cycle => 60;
 
-    public virtual int Age => 120;
+    protected virtual int Age => 120;
 
-    public int TickTime => spawnTick;
+    protected int TickTime => spawnTick;
 
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {
@@ -42,15 +42,15 @@ public class Thing_PeriodicAction : ThingWithComps
         Scribe_Values.Look(ref spawnTick, "SpawnTick");
     }
 
-    public virtual void SpawnAction()
+    protected virtual void SpawnAction()
     {
     }
 
-    public virtual void TickAction()
+    protected virtual void TickAction()
     {
     }
 
-    public virtual void DestroyAction()
+    protected virtual void DestroyAction()
     {
     }
 }

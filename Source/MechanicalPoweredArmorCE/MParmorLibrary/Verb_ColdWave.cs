@@ -12,7 +12,7 @@ public class Verb_ColdWave : Verb_SectorDetermine
     public override void DrawHighlight(LocalTargetInfo target)
     {
         base.DrawHighlight(target);
-        if (!(target != null))
+        if (target == null)
         {
             return;
         }
@@ -39,7 +39,7 @@ public class Verb_ColdWave : Verb_SectorDetermine
         return true;
     }
 
-    public override List<IntVec3> GetSectorCells(Vector3 target, float radius, float angle,
+    protected override List<IntVec3> GetSectorCells(Vector3 target, float radius, float angle,
         Func<IntVec3, bool> predicate = null)
     {
         if (CasterPawn.Position == casterCache && target == targetCache && angleCache == angle && radiusCache == radius)
@@ -59,12 +59,9 @@ public class Verb_ColdWave : Verb_SectorDetermine
         var angleB = (target - Caster.TrueCenter()).AngleFlat();
         foreach (var item2 in list)
         {
-            if ((item2 - caster.Position).LengthHorizontalSquared < 6.25f)
-            {
-                list2.Add(item2);
-            }
-            else if (ToolsLibrary.AngleAlgorithm((item2.ToVector3Shifted() - Caster.TrueCenter()).AngleFlat(), angleB,
-                         angle) && (predicate == null || predicate(item2)))
+            if ((item2 - caster.Position).LengthHorizontalSquared < 6.25f || ToolsLibrary.AngleAlgorithm(
+                    (item2.ToVector3Shifted() - Caster.TrueCenter()).AngleFlat(), angleB,
+                    angle) && (predicate == null || predicate(item2)))
             {
                 list2.Add(item2);
             }

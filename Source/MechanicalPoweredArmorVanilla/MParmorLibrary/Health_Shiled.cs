@@ -36,7 +36,15 @@ public class Health_Shiled : IExposable
 
     public float Shield
     {
-        get => shieldInt == -1f ? shieldInt = shieldMax : shieldInt;
+        get
+        {
+            if (shieldInt == -1f)
+            {
+                return shieldInt = shieldMax;
+            }
+
+            return shieldInt;
+        }
         private set
         {
             if (value > ShieldMax)

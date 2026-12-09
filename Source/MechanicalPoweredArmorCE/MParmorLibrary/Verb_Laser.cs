@@ -6,20 +6,18 @@ namespace MParmorLibrary;
 
 public class Verb_Laser : Verb_LaunchProjectile
 {
-    public CompAmmoUser compAmmo;
+    private ThingWithComps Equipment => CasterPawn != null ? CasterPawn.equipment.Primary : EquipmentSource;
 
-    public ThingWithComps Equipment => CasterPawn != null ? CasterPawn.equipment.Primary : EquipmentSource;
-
-    public virtual CompAmmoUser CompAmmo
+    protected virtual CompAmmoUser CompAmmo
     {
         get
         {
-            if (compAmmo == null && EquipmentSource != null)
+            if (field == null && EquipmentSource != null)
             {
-                compAmmo = EquipmentSource.TryGetComp<CompAmmoUser>();
+                field = EquipmentSource.TryGetComp<CompAmmoUser>();
             }
 
-            return compAmmo;
+            return field;
         }
     }
 

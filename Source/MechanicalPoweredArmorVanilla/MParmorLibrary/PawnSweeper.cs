@@ -27,7 +27,7 @@ public class PawnSweeper : Thing, IThingHolder, IAttackTarget
         innerContainer = new ThingOwner<Thing>(this);
     }
 
-    public Pawn Pawn
+    private Pawn Pawn
     {
         get
         {

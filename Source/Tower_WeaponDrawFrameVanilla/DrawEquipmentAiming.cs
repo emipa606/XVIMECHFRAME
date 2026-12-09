@@ -8,7 +8,7 @@ namespace Tower_WeaponDrawFrame;
     typeof(float))]
 public static class PawnRenderUtility_DrawEquipmentAiming
 {
-    private static bool Prefix(Thing eq, Vector3 drawLoc, float aimAngle)
+    public static bool Prefix(Thing eq, Vector3 drawLoc, float aimAngle)
     {
         if (eq is not ThingWithComps comps)
         {
@@ -63,21 +63,17 @@ public static class PawnRenderUtility_DrawEquipmentAiming
         }
 
         Mesh mesh;
-        if (aimAngle is > 20f and < 160f)
+        switch (aimAngle)
         {
-            mesh = MeshPool.plane10;
-            num += eq.def.equippedAngleOffset;
-        }
-        else if (aimAngle is > 200f and < 340f)
-        {
-            mesh = MeshPool.plane10Flip;
-            num -= 180f;
-            num -= eq.def.equippedAngleOffset;
-        }
-        else
-        {
-            mesh = MeshPool.plane10;
-            num += eq.def.equippedAngleOffset;
+            case > 200f and < 340f:
+                mesh = MeshPool.plane10Flip;
+                num -= 180f;
+                num -= eq.def.equippedAngleOffset;
+                break;
+            default:
+                mesh = MeshPool.plane10;
+                num += eq.def.equippedAngleOffset;
+                break;
         }
 
         num += CompWeaponDraw.DrawAngleOffSet(pawn.Rotation, comp.Props.rotOffset, isStand, isNorth);
@@ -88,7 +84,7 @@ public static class PawnRenderUtility_DrawEquipmentAiming
             comp.Props.rotOffset.graphicData?.drawSize.y ?? eq.def.graphicData.drawSize.y);
         if (CompWeaponDraw.IsInverse(pawn.Rotation, comp.Props.rotOffset, isStand, isNorth))
         {
-            mesh = !(mesh == MeshPool.plane10) ? MeshPool.plane10 : MeshPool.plane10Flip;
+            mesh = mesh != MeshPool.plane10 ? MeshPool.plane10 : MeshPool.plane10Flip;
         }
 
         var pos = drawLoc + CompWeaponDraw.DrawPosOffSet(pawn.Rotation, comp.Props.rotOffset, isStand, isNorth);
@@ -117,21 +113,17 @@ public static class PawnRenderUtility_DrawEquipmentAiming
         }
 
         Mesh mesh;
-        if (aimAngle is > 20f and < 160f)
+        switch (aimAngle)
         {
-            mesh = MeshPool.plane10;
-            num += eq.def.equippedAngleOffset;
-        }
-        else if (aimAngle is > 200f and < 340f)
-        {
-            mesh = MeshPool.plane10Flip;
-            num -= 180f;
-            num -= eq.def.equippedAngleOffset;
-        }
-        else
-        {
-            mesh = MeshPool.plane10;
-            num += eq.def.equippedAngleOffset;
+            case > 200f and < 340f:
+                mesh = MeshPool.plane10Flip;
+                num -= 180f;
+                num -= eq.def.equippedAngleOffset;
+                break;
+            default:
+                mesh = MeshPool.plane10;
+                num += eq.def.equippedAngleOffset;
+                break;
         }
 
         num += CompWeaponDraw.DrawAngleOffSet(pawn.Rotation, comp.Props.offHand, isStand, isNorth);
@@ -142,7 +134,7 @@ public static class PawnRenderUtility_DrawEquipmentAiming
             comp.Props.offHand.graphicData?.drawSize.y ?? eq.def.graphicData.drawSize.y);
         if (CompWeaponDraw.IsInverse(pawn.Rotation, comp.Props.offHand, isStand, isNorth))
         {
-            mesh = !(mesh == MeshPool.plane10) ? MeshPool.plane10 : MeshPool.plane10Flip;
+            mesh = mesh != MeshPool.plane10 ? MeshPool.plane10 : MeshPool.plane10Flip;
         }
 
         var pos = drawLoc + CompWeaponDraw.DrawPosOffSet(pawn.Rotation, comp.Props.offHand, isStand, isNorth);

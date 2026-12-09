@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Verse;
 
@@ -58,9 +59,8 @@ public class MParmorT_ModulesTracker(IMParmorInstance instance) : IExposable
         get
         {
             var text = "";
-            foreach (var loadedModule in loadedModules)
+            foreach (var textOnGizmo in loadedModules.Select(m => m.TextOnGizmo))
             {
-                var textOnGizmo = loadedModule.TextOnGizmo;
                 if (textOnGizmo.NullOrEmpty())
                 {
                     continue;

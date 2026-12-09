@@ -27,7 +27,7 @@ public static class ToolsLibrary
         return IsUnfriendly(dinfo.Instigator, victim);
     }
 
-    public static bool IsUnfriendly(Thing a, Thing b)
+    private static bool IsUnfriendly(Thing a, Thing b)
     {
         return a == null || b == null || a.Faction == null || b.Faction == null || a.Faction.HostileTo(b.Faction);
     }
@@ -65,22 +65,17 @@ public static class ToolsLibrary
             angle %= 360f;
         }
 
-        if (angle < 45f)
+        switch (angle)
         {
-            return Rot4.North;
+            case < 45f:
+                return Rot4.North;
+            case < 135f:
+                return Rot4.East;
+            case < 225f:
+                return Rot4.South;
+            default:
+                return angle < 315f ? Rot4.West : Rot4.North;
         }
-
-        if (angle < 135f)
-        {
-            return Rot4.East;
-        }
-
-        if (angle < 225f)
-        {
-            return Rot4.South;
-        }
-
-        return angle < 315f ? Rot4.West : Rot4.North;
     }
 
     public static Rot4 RotFromPosition(Vector3 a, Vector3 b)
@@ -90,18 +85,10 @@ public static class ToolsLibrary
 
     public static bool IsChurk(List<ThingCategoryDef> thingCategory)
     {
-        foreach (var item in thingCategory)
-        {
-            if (IsChurk(item))
-            {
-                return true;
-            }
-        }
-
-        return false;
+        return thingCategory.Any(IsChurk);
     }
 
-    public static bool IsChurk(ThingCategoryDef thingCategory)
+    private static bool IsChurk(ThingCategoryDef thingCategory)
     {
         return thingCategory == ThingCategoryDefOf.Chunks ||
                ThingCategoryDefOf.Chunks.childCategories.Contains(thingCategory);
@@ -269,7 +256,7 @@ public static class ToolsLibrary
         }
     }
 
-    public static float HealSingle(float amount, Pawn pawn)
+    private static float HealSingle(float amount, Pawn pawn)
     {
         var resultHediffs = new List<Hediff_Injury>();
         pawn.health.hediffSet.GetHediffs(ref resultHediffs);
@@ -389,7 +376,7 @@ public static class ToolsLibrary
         return list;
     }
 
-    public static float GetDistanceBetweenLineAndPoint(Vector2 endpointA, Vector2 endpointB, Vector2 outsidePoint,
+    private static float GetDistanceBetweenLineAndPoint(Vector2 endpointA, Vector2 endpointB, Vector2 outsidePoint,
         bool sqrt = false)
     {
         if (endpointA == endpointB)
@@ -403,22 +390,20 @@ public static class ToolsLibrary
             (((endpointB.x - endpointA.x) * (endpointB.x - endpointA.x)) +
              ((endpointB.y - endpointA.y) * (endpointB.y - endpointA.y)));
         var vector = default(Vector2);
-        if (num < 0f)
+        switch (num)
         {
-            vector.x = endpointA.x;
-            vector.y = endpointA.y;
-        }
-
-        if (num is >= 0f and <= 1f)
-        {
-            vector.x = endpointA.x + (num * (endpointB.x - endpointA.x));
-            vector.y = endpointA.y + (num * (endpointB.y - endpointA.y));
-        }
-
-        if (num > 1f)
-        {
-            vector.x = endpointB.x;
-            vector.y = endpointB.y;
+            case < 0f:
+                vector.x = endpointA.x;
+                vector.y = endpointA.y;
+                break;
+            case >= 0f and <= 1f:
+                vector.x = endpointA.x + (num * (endpointB.x - endpointA.x));
+                vector.y = endpointA.y + (num * (endpointB.y - endpointA.y));
+                break;
+            case > 1f:
+                vector.x = endpointB.x;
+                vector.y = endpointB.y;
+                break;
         }
 
         var num2 = ((outsidePoint.x - vector.x) * (outsidePoint.x - vector.x)) +

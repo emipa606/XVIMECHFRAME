@@ -17,9 +17,9 @@ public class MParmorCore_Red : MParmorCore
     public int activeOutbreakUntilTick = -1;
 
     public int activeTime = -1;
-    public int attackSpeed;
+    private int attackSpeed;
 
-    public int attackSpeedMax = 90;
+    private int attackSpeedMax = 90;
 
     public int attactSpeedLevel;
 

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -10,9 +11,9 @@ public class ArcticWind : Thing_PeriodicAction
     public const float Range = 7.9f;
     public Pawn source;
 
-    public override int Cycle => 90;
+    protected override int Cycle => 90;
 
-    public override int Age => 360;
+    protected override int Age => 360;
 
     private Graphic GraphicA
     {
@@ -46,7 +47,7 @@ public class ArcticWind : Thing_PeriodicAction
         }
     }
 
-    public override void SpawnAction()
+    protected override void SpawnAction()
     {
         TickAction();
     }
@@ -63,7 +64,7 @@ public class ArcticWind : Thing_PeriodicAction
             .Draw(drawLoc, Rot4.North, this, num * 6f);
     }
 
-    public override void TickAction()
+    protected override void TickAction()
     {
         Thing thing = this;
         if (source != null)
@@ -72,12 +73,10 @@ public class ArcticWind : Thing_PeriodicAction
         }
 
         var list = new List<Pawn>();
-        foreach (var item in Map.mapPawns.AllPawnsSpawned)
+        foreach (var item in Map.mapPawns.AllPawnsSpawned.Where(item =>
+                     item.Position.InHorDistOf(Position, 7.9f) && ToolsLibrary_MParmorOnly.IsUnfriendly(thing, item)))
         {
-            if (item.Position.InHorDistOf(Position, 7.9f) && ToolsLibrary_MParmorOnly.IsUnfriendly(thing, item))
-            {
-                list.Add(item);
-            }
+            list.Add(item);
         }
 
         while (list.Count > 0)

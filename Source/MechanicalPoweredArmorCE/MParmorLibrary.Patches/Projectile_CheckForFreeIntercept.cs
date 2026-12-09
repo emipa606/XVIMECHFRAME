@@ -7,7 +7,7 @@ namespace MParmorLibrary.Patches;
 [HarmonyPatch(typeof(Projectile), "CheckForFreeIntercept", typeof(IntVec3))]
 public static class Projectile_CheckForFreeIntercept
 {
-    private static bool Prefix(Projectile __instance, IntVec3 c, ref bool __result)
+    public static bool Prefix(Projectile __instance, IntVec3 c, ref bool __result)
     {
         IEnumerable<IIntercept> enumerable = Intercepts.intercepts.TryGetValue(__instance.Map);
         foreach (var item in enumerable ?? [])

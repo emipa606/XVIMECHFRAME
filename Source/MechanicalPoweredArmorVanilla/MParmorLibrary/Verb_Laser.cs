@@ -5,7 +5,7 @@ namespace MParmorLibrary;
 
 public class Verb_Laser : Verb_LaunchProjectile
 {
-    public ThingWithComps Equipment => CasterPawn != null ? CasterPawn.equipment.Primary : EquipmentSource;
+    private ThingWithComps Equipment => CasterPawn != null ? CasterPawn.equipment.Primary : EquipmentSource;
 
     protected override bool TryCastShot()
     {

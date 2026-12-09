@@ -1,3 +1,4 @@
+using System.Linq;
 using MParmorLibrary.SingleObject;
 using RimWorld;
 using UnityEngine;
@@ -36,14 +37,7 @@ public class IncidentWorker_WreckageFall : IncidentWorker
             {
                 var num = Mathf.CeilToInt(Mathf.Sqrt(maxMineables)) + 2;
                 var cellRect = CellRect.CenteredOn(x, num, num);
-                var num2 = 0;
-                foreach (var item in cellRect)
-                {
-                    if (item.InBounds(map) && item.Standable(map))
-                    {
-                        num2++;
-                    }
-                }
+                var num2 = cellRect.Count(item => item.InBounds(map) && item.Standable(map));
 
                 return num2 >= maxMineables;
             });

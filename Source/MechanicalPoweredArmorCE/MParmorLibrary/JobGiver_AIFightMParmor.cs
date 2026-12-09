@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -8,8 +7,8 @@ namespace MParmorLibrary;
 
 public class JobGiver_AIFightMParmor : JobGiver_AIFightEnemies
 {
-    public bool needLOS;
-    public bool needReach;
+    private bool needLOS;
+    private bool needReach;
 
     public override ThinkNode DeepCopy(bool resolve = true)
     {
@@ -41,7 +40,7 @@ public class JobGiver_AIFightMParmor : JobGiver_AIFightEnemies
         if (list2.Any())
         {
             list2.SortBy(x => 0f - x.HealthTracker.Shield);
-            return list2.First().ThingFixed;
+            return list2[0].ThingFixed;
         }
 
         if (!list.Any())
@@ -49,9 +48,7 @@ public class JobGiver_AIFightMParmor : JobGiver_AIFightEnemies
             return base.FindAttackTarget(pawn);
         }
 
-        {
-            list.SortBy(x => ToolsLibrary.GetDistance(x.Position, pawn.Position));
-            return list.First();
-        }
+        list.SortBy(x => ToolsLibrary.GetDistance(x.Position, pawn.Position));
+        return list[0];
     }
 }

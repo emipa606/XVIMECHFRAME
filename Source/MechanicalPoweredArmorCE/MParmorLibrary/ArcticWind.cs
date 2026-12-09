@@ -11,9 +11,9 @@ public class ArcticWind : Thing_PeriodicAction
 
     public Pawn source;
 
-    public override int Cycle => 90;
+    protected override int Cycle => 90;
 
-    public override int Age => 360;
+    protected override int Age => 360;
 
     private Graphic GraphicA
     {
@@ -47,7 +47,7 @@ public class ArcticWind : Thing_PeriodicAction
         }
     }
 
-    public override void SpawnAction()
+    protected override void SpawnAction()
     {
         TickAction();
     }
@@ -64,7 +64,7 @@ public class ArcticWind : Thing_PeriodicAction
             .Draw(drawLoc, Rot4.North, this, num * 6f);
     }
 
-    public override void TickAction()
+    protected override void TickAction()
     {
         Thing thing = this;
         if (source != null)

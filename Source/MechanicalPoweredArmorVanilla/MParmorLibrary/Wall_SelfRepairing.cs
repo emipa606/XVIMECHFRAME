@@ -19,7 +19,7 @@ public class Wall_SelfRepairing : Building
 
     public Color HitPointColor => new(HitPoints / (float)MaxHitPoints, 0f, 0f);
 
-    public bool CanSelfRepairing
+    private bool CanSelfRepairing
     {
         get
         {
@@ -39,7 +39,7 @@ public class Wall_SelfRepairing : Building
         }
     }
 
-    public int HealAmoutPerSecond
+    private int HealAmoutPerSecond
     {
         get
         {
@@ -96,7 +96,7 @@ public class Wall_SelfRepairing : Building
         return stringBuilder.ToString();
     }
 
-    public virtual void TickNew()
+    protected virtual void TickNew()
     {
         if (!CanSelfRepairing)
         {

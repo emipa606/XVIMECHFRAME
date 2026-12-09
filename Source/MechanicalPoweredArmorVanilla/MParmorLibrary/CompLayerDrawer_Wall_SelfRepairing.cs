@@ -7,7 +7,7 @@ namespace MParmorLibrary;
 
 public class CompLayerDrawer_Wall_SelfRepairing : ThingComp
 {
-    public CompProperties_LayerDrawer Props => (CompProperties_LayerDrawer)props;
+    private CompProperties_LayerDrawer Props => (CompProperties_LayerDrawer)props;
 
     public override void PostDraw()
     {

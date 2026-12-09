@@ -8,12 +8,12 @@ namespace MParmorLibrary.Patches;
     typeof(LocalTargetInfo))]
 public static class ShotReport_HitReportFor
 {
-    private static void Prefix()
+    public static void Prefix()
     {
         AcquisitionManagement.instanceBoolForBodySize = true;
     }
 
-    private static void Postfix()
+    public static void Postfix()
     {
         AcquisitionManagement.instanceBoolForBodySize = false;
     }

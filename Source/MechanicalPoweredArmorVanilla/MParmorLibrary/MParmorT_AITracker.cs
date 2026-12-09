@@ -6,7 +6,7 @@ namespace MParmorLibrary;
 public class MParmorT_AITracker
 {
     protected MParmorCore core;
-    protected bool isActive;
+    private bool isActive;
 
     public bool IsActive => isActive;
 
@@ -14,7 +14,7 @@ public class MParmorT_AITracker
     {
         var mParmorT_AITracker = (MParmorT_AITracker)Activator.CreateInstance(
             core.def.GetCompProperties<CompProperties_MechanicalArmor>().AiClass ?? typeof(MParmorT_AITracker));
-        mParmorT_AITracker.core = core;
+        mParmorT_AITracker?.core = core;
         return mParmorT_AITracker;
     }
 

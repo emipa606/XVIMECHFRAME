@@ -8,9 +8,9 @@ namespace MParmorLibrary;
 public class JobGiver_AIFightMParmor_KeepDistanceFromMParmor : JobGiver_AIFightEnemies_KeepDistanceFromMParmor
 {
     private readonly List<Thing> targets = [];
-    public bool needLOS;
+    protected bool needLOS;
 
-    public bool needReach;
+    protected bool needReach;
 
     public override ThinkNode DeepCopy(bool resolve = true)
     {
@@ -24,14 +24,11 @@ public class JobGiver_AIFightMParmor_KeepDistanceFromMParmor : JobGiver_AIFightE
     protected override Thing FindAttackTarget(Pawn pawn)
     {
         targets.Clear();
-        foreach (var item in ToolsLibrary_MParmorOnly.GetMParmor(pawn.Map))
+        foreach (var thingFixed in ToolsLibrary_MParmorOnly.GetMParmor(pawn.Map).Where(item =>
+                     !needLOS || pawn.CanSee(item.ThingFixed) && !needReach ||
+                     pawn.CanReach(item.ThingFixed, PathEndMode.Touch, Danger.Some)).Select(item => item.ThingFixed))
         {
-            var thingFixed = item.ThingFixed;
-            if (!needLOS || pawn.CanSee(thingFixed) && !needReach ||
-                pawn.CanReach(thingFixed, PathEndMode.Touch, Danger.Some))
-            {
-                targets.Add(thingFixed);
-            }
+            targets.Add(thingFixed);
         }
 
         if (!targets.Any())
@@ -40,6 +37,6 @@ public class JobGiver_AIFightMParmor_KeepDistanceFromMParmor : JobGiver_AIFightE
         }
 
         targets.SortBy(x => ToolsLibrary.GetDistance(x.Position, pawn.Position));
-        return targets.First();
+        return targets[0];
     }
 }

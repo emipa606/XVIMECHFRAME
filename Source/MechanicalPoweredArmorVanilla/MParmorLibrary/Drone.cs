@@ -56,7 +56,7 @@ public class Drone : Pawn, IIntercept
         return true;
     }
 
-    public static Drone MakeNewDrone(MParmorCore origin)
+    private static Drone MakeNewDrone(MParmorCore origin)
     {
         var request = new PawnGenerationRequest(PawnKindDefOf.XFMParmor_Drone_Carrier, origin.Wearer.Faction,
             PawnGenerationContext.NonPlayer, -1);
@@ -146,7 +146,7 @@ public class Drone : Pawn, IIntercept
         }
     }
 
-    public virtual void ShowImpectFleck(Vector3 drawPos, float amout)
+    protected virtual void ShowImpectFleck(Vector3 drawPos, float amout)
     {
         RimWorld.SoundDefOf.EnergyShield_AbsorbDamage.PlayOneShot(new TargetInfo(drawPos.ToIntVec3(), Map));
         MakeFlecks(drawPos, amout);
@@ -259,7 +259,7 @@ public class Drone : Pawn, IIntercept
         jobs.TryTakeOrderedJob(job, JobTag.Misc);
     }
 
-    public float GetBattery()
+    private float GetBattery()
     {
         return 1f - Math.Min((Find.TickManager.TicksGame - spawnTick) / 900f, 1f);
     }

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Verse;
 
@@ -9,7 +10,7 @@ public class Verb_Rectangle : Verb
     public override void DrawHighlight(LocalTargetInfo target)
     {
         base.DrawHighlight(target);
-        if (!(target != null))
+        if (target == null)
         {
             return;
         }
@@ -17,13 +18,11 @@ public class Verb_Rectangle : Verb
         _ = target.CenterVector3;
 
         var list = new List<IntVec3>();
-        foreach (var item in ToolsLibrary.GetCellsInRect(Caster.Position, target.Cell, 5))
+        foreach (var item in ToolsLibrary.GetCellsInRect(Caster.Position, target.Cell, 5).Where(item =>
+                     ToolsLibrary.GetDistanceBetweenLineAndPoint(Caster.Position.ToVector3Shifted(),
+                         target.Cell.ToVector3Shifted(), item.ToVector3Shifted()) <= 25f))
         {
-            if (ToolsLibrary.GetDistanceBetweenLineAndPoint(Caster.Position.ToVector3Shifted(),
-                    target.Cell.ToVector3Shifted(), item.ToVector3Shifted()) <= 25f)
-            {
-                list.Add(item);
-            }
+            list.Add(item);
         }
 
         GenDraw.DrawFieldEdges(ToolsLibrary.GetCellsInRect(Caster.Position, target.Cell, 5),

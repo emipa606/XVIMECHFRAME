@@ -6,7 +6,7 @@ namespace MParmorLibrary;
 
 public class JobGiver_AIFollowSecondFocus : JobGiver_AIFollowPawn
 {
-    public float radius;
+    private float radius;
 
     protected override int FollowJobExpireInterval => 120;
 

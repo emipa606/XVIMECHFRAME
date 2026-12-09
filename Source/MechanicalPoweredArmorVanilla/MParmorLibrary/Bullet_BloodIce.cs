@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -58,22 +59,20 @@ public class Bullet_BloodIce : Bullet
                 return;
             }
 
+            foreach (var extraDamage in def.projectile.extraDamages)
             {
-                foreach (var extraDamage in def.projectile.extraDamages)
+                if (!Rand.Chance(extraDamage.chance))
                 {
-                    if (!Rand.Chance(extraDamage.chance))
-                    {
-                        continue;
-                    }
-
-                    var dinfo2 = new DamageInfo(extraDamage.def, extraDamage.amount,
-                        extraDamage.AdjustedArmorPenetration(), ExactRotation.eulerAngles.y, launcher, null,
-                        equipmentDef, DamageInfo.SourceCategory.ThingOrUnknown, intendedTarget.Thing);
-                    hitThing.TakeDamage(dinfo2);
+                    continue;
                 }
 
-                return;
+                var dinfo2 = new DamageInfo(extraDamage.def, extraDamage.amount,
+                    extraDamage.AdjustedArmorPenetration(), ExactRotation.eulerAngles.y, launcher, null,
+                    equipmentDef, DamageInfo.SourceCategory.ThingOrUnknown, intendedTarget.Thing);
+                hitThing.TakeDamage(dinfo2);
             }
+
+            return;
         }
 
         RimWorld.SoundDefOf.BulletImpact_Ground.PlayOneShot(new TargetInfo(Position, map));
@@ -106,12 +105,9 @@ public class Bullet_BloodIce : Bullet
             }
 
             var thingList = c.GetThingList(map);
-            foreach (var thing in thingList)
+            foreach (var thing in thingList.Where(t => t != hitThing))
             {
-                if (thing != hitThing)
-                {
-                    thing.Notify_BulletImpactNearby(impactData);
-                }
+                thing.Notify_BulletImpactNearby(impactData);
             }
         }
     }

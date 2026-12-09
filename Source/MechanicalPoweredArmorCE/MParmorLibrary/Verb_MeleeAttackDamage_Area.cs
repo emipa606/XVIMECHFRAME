@@ -53,11 +53,11 @@ public class Verb_MeleeAttackDamage_Area : Verb_MeleeAttackDamage
 
             var drawPos = target.DrawPos;
             SoundDef soundDef;
-            if (Rand.Chance((float)method2.Invoke(this, [target])))
+            if (Rand.Chance((float)(method2?.Invoke(this, [target]) ?? 0f)))
             {
-                if (!Rand.Chance((float)method2.Invoke(this, [target])))
+                if (!Rand.Chance((float)(method2?.Invoke(this, [target]) ?? 0f)))
                 {
-                    soundDef = method3.Invoke(this, []) as SoundDef;
+                    soundDef = method3?.Invoke(this, []) as SoundDef;
                     if (verbProps.impactMote != null)
                     {
                         MoteMaker.MakeStaticMote(drawPos, map, verbProps.impactMote);
@@ -69,7 +69,7 @@ public class Verb_MeleeAttackDamage_Area : Verb_MeleeAttackDamage
                     }
 
                     var battleLogEntry_MeleeCombat =
-                        method.Invoke(this, [func, true, target]) as BattleLogEntry_MeleeCombat;
+                        method?.Invoke(this, [func, true, target]) as BattleLogEntry_MeleeCombat;
                     result = true;
                     var damageResult = ApplyMeleeDamageToTarget(target);
                     if (damageResult.stunned && damageResult.parts.NullOrEmpty())
@@ -81,22 +81,22 @@ public class Verb_MeleeAttackDamage_Area : Verb_MeleeAttackDamage
                         damageResult.AssociateWithLog(battleLogEntry_MeleeCombat);
                         if (damageResult.deflected)
                         {
-                            battleLogEntry_MeleeCombat.RuleDef = maneuver.combatLogRulesDeflect;
-                            battleLogEntry_MeleeCombat.alwaysShowInCompact = false;
+                            battleLogEntry_MeleeCombat?.RuleDef = maneuver.combatLogRulesDeflect;
+                            battleLogEntry_MeleeCombat?.alwaysShowInCompact = false;
                         }
                     }
                 }
                 else
                 {
-                    soundDef = method4.Invoke(this, [target]) as SoundDef;
+                    soundDef = method4?.Invoke(this, [target]) as SoundDef;
                     MoteMaker.ThrowText(drawPos, map, "TextMote_Dodge".Translate(), 1.9f);
-                    method.Invoke(this, [func, true, target]);
+                    method?.Invoke(this, [func, true, target]);
                 }
             }
             else
             {
-                soundDef = method5.Invoke(this, []) as SoundDef;
-                method.Invoke(this, [func, true, target]);
+                soundDef = method5?.Invoke(this, []) as SoundDef;
+                method?.Invoke(this, [func, true, target]);
             }
 
             soundDef.PlayOneShot(new TargetInfo(target.Position, map));
@@ -109,12 +109,12 @@ public class Verb_MeleeAttackDamage_Area : Verb_MeleeAttackDamage
         return result;
     }
 
-    public virtual List<Pawn> GetTargets(IntVec3 Intv3, Map map)
+    protected virtual List<Pawn> GetTargets(IntVec3 Intv3, Map map)
     {
         return map.mapPawns.AllPawnsSpawned.Where(x => IsExtraTargets(x, Intv3)).ToList();
     }
 
-    public virtual bool IsExtraTargets(Pawn pawn, IntVec3 Intv3)
+    protected virtual bool IsExtraTargets(Pawn pawn, IntVec3 Intv3)
     {
         return pawn != currentTarget.Thing && ToolsLibrary_MParmorOnly.IsUnfriendly(pawn, CasterPawn) &&
                pawn.Position.InHorDistOf(Intv3, 1.5f) && !pawn.Downed;

@@ -7,7 +7,7 @@ namespace MParmorLibrary.Patches;
 [HarmonyPatch(typeof(ThingWithComps), nameof(ThingWithComps.SpawnSetup), typeof(Map), typeof(bool))]
 public static class ThingWithComps_SpawnSetup
 {
-    private static void Postfix(ThingWithComps __instance)
+    public static void Postfix(ThingWithComps __instance)
     {
         if (__instance is Projectile item)
         {

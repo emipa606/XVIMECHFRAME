@@ -6,7 +6,7 @@ namespace MParmorLibrary;
 
 public class Incident_SleepingMechanoids : IncidentWorker
 {
-    public PlanetTile tile;
+    private PlanetTile tile;
 
     protected override bool CanFireNowSub(IncidentParms parms)
     {

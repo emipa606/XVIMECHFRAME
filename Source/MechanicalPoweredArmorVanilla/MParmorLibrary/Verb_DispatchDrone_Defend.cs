@@ -6,7 +6,7 @@ namespace MParmorLibrary;
 
 public class Verb_DispatchDrone_Defend : Verb, IVerbSkillProperties
 {
-    public MParmorCore_Carrier Core => (DirectOwner as SkillObject)?.parent.parent as MParmorCore_Carrier;
+    private MParmorCore_Carrier Core => (DirectOwner as SkillObject)?.parent.parent as MParmorCore_Carrier;
 
     public bool CanUseNow(out string reason)
     {

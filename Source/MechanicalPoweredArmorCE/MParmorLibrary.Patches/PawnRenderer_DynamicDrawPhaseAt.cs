@@ -8,7 +8,7 @@ namespace MParmorLibrary.Patches;
 [HarmonyPatch(typeof(PawnRenderer), nameof(PawnRenderer.DynamicDrawPhaseAt))]
 public static class PawnRenderer_DynamicDrawPhaseAt
 {
-    private static bool Prefix(PawnRenderer __instance, DrawPhase phase)
+    public static bool Prefix(PawnRenderer __instance, DrawPhase phase)
     {
         var pawn = (Pawn)typeof(PawnRenderer).GetField("pawn", BindingFlags.Instance | BindingFlags.NonPublic)
             ?.GetValue(__instance);

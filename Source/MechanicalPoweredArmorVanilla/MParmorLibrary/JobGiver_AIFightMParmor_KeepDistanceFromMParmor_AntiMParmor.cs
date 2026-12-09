@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using Verse;
 using Verse.AI;
 
@@ -30,7 +29,7 @@ public class
         if (list2.Any())
         {
             list2.SortBy(x => ToolsLibrary.GetDistance(x.Position, pawn.Position));
-            return list2.First();
+            return list2[0];
         }
 
         if (!list.Any())
@@ -39,6 +38,6 @@ public class
         }
 
         list.SortBy(x => ToolsLibrary.GetDistance(x.Position, pawn.Position));
-        return list.First();
+        return list[0];
     }
 }

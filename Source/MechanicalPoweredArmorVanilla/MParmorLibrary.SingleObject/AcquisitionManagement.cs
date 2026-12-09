@@ -17,22 +17,22 @@ public class AcquisitionManagement : IExposable
 
     public bool firstPast;
 
-    public int firstTick = -1;
+    private int firstTick = -1;
 
-    public bool flag;
+    private bool flag;
 
-    public int randomDay;
+    private int randomDay;
 
-    public int startTick;
+    private int startTick;
 
-    public static int MParmorCount =>
+    private static int MParmorCount =>
         ToolsLibrary_MParmorOnly.GetMParmor().Count + ToolsLibrary_MParmorOnly.GetMParmorBuilding().Count;
 
-    public static float CountPercentage => (MParmorCount - 1) / 20f;
+    private static float CountPercentage => (MParmorCount - 1) / 20f;
 
-    public static int AntiTimeDay => (int)Mathf.Lerp(90f, 25f, CountPercentage);
+    private static int AntiTimeDay => (int)Mathf.Lerp(90f, 25f, CountPercentage);
 
-    public int AntiTick => (AntiTimeDay + randomDay) * 60000;
+    private int AntiTick => (AntiTimeDay + randomDay) * 60000;
 
     public void ExposeData()
     {

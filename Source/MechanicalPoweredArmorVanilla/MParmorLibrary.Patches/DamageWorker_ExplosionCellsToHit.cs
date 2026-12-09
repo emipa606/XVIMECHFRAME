@@ -8,7 +8,7 @@ namespace MParmorLibrary.Patches;
     typeof(IntVec3?), typeof(IntVec3?), typeof(FloatRange?))]
 public static class DamageWorker_ExplosionCellsToHit
 {
-    private static void Prefix(DamageWorker __instance)
+    public static void Prefix(DamageWorker __instance)
     {
         if (DamageTypes.CrossShieldDamages.Contains(__instance.def))
         {
@@ -18,7 +18,7 @@ public static class DamageWorker_ExplosionCellsToHit
         ThingDefOf.XFMParmor_Black_Shield.fillPercent = 1f;
     }
 
-    private static void Postfix()
+    public static void Postfix()
     {
         ThingDefOf.XFMParmor_Black_Shield.fillPercent = 0f;
     }

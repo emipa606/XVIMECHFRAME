@@ -7,12 +7,12 @@ namespace MParmorLibrary.Patches;
 [HarmonyPatch(typeof(Projectile), "Tick")]
 public static class Projectile_Tick
 {
-    private static void Prefix()
+    public static void Prefix()
     {
         AcquisitionManagement.instanceBoolForBodySize = true;
     }
 
-    private static void Postfix()
+    public static void Postfix()
     {
         AcquisitionManagement.instanceBoolForBodySize = false;
     }

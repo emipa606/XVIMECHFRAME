@@ -9,11 +9,11 @@ public class Module : IExposable
 
     public MParmorT_ModulesTracker tracker;
 
-    public IMParmorInstance Instance => tracker.instance;
+    protected IMParmorInstance Instance => tracker.instance;
 
-    public MParmorCore Core => Instance as MParmorCore;
+    protected MParmorCore Core => Instance as MParmorCore;
 
-    public MParmorBuilding Building => Instance as MParmorBuilding;
+    protected MParmorBuilding Building => Instance as MParmorBuilding;
 
     public virtual string TextOnGizmo => null;
 

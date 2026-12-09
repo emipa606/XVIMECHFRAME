@@ -6,28 +6,27 @@ namespace MParmorLibrary;
 
 public class Gizmo_Block : Gizmo
 {
+    private readonly Color defaultIconColor = Color.white;
     public string defaultDesc = "No description.";
-
-    public Color defaultIconColor = Color.white;
     public string defaultLabel;
 
     public Texture2D icon;
 
     public string topRightLabel;
 
-    public virtual string Label => defaultLabel;
+    protected virtual string Label => defaultLabel;
 
-    public virtual string LabelCap => Label.CapitalizeFirst();
+    protected virtual string LabelCap => Label.CapitalizeFirst();
 
-    public virtual string TopRightLabel => topRightLabel;
+    protected virtual string TopRightLabel => topRightLabel;
 
-    public virtual string Desc => defaultDesc;
+    protected virtual string Desc => defaultDesc;
 
-    public virtual Color IconDrawColor => defaultIconColor;
+    protected virtual Color IconDrawColor => defaultIconColor;
 
-    public virtual Texture2D BGTexture => Command.BGTex;
+    protected virtual Texture2D BGTexture => Command.BGTex;
 
-    public virtual Texture2D BGTextureShrunk => Command.BGTexShrunk;
+    protected virtual Texture2D BGTextureShrunk => Command.BGTexShrunk;
 
     public override float GetWidth(float maxWidth)
     {

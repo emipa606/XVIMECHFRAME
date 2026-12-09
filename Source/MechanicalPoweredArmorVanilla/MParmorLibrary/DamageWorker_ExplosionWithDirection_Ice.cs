@@ -59,13 +59,10 @@ public class DamageWorker_ExplosionWithDirection_Ice : DamageWorker_AddInjury
                 continue;
             }
 
-            if ((item - center).LengthHorizontalSquared < 6.25f)
-            {
-                list.Add(item);
-            }
-            else if (direction != null && ToolsLibrary.IsInSector(center.ToVector3Shifted(), item.ToVector3Shifted(),
-                         direction.Value,
-                         angle))
+            if ((item - center).LengthHorizontalSquared < 6.25f || direction != null && ToolsLibrary.IsInSector(
+                    center.ToVector3Shifted(), item.ToVector3Shifted(),
+                    direction.Value,
+                    angle))
             {
                 list.Add(item);
             }

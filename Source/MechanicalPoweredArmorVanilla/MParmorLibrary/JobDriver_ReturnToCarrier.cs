@@ -6,7 +6,7 @@ namespace MParmorLibrary;
 
 public class JobDriver_ReturnToCarrier : JobDriver
 {
-    protected Pawn Target => job.targetA.Thing as Pawn;
+    private Pawn Target => job.targetA.Thing as Pawn;
 
     public override bool TryMakePreToilReservations(bool errorOnFailed)
     {
@@ -20,10 +20,14 @@ public class JobDriver_ReturnToCarrier : JobDriver
         {
             initAction = delegate
             {
-                var drone = pawn as Drone;
-                (drone?.origin as MParmorCore_Carrier)?.RecycleDrone(drone.ShieldClass.Shield /
-                                                                     drone.ShieldClass.ShieldMax);
-                drone?.spawnTick = -1500;
+                if (pawn is not Drone drone)
+                {
+                    return;
+                }
+
+                (drone.origin as MParmorCore_Carrier)?.RecycleDrone(drone.ShieldClass.Shield /
+                                                                    drone.ShieldClass.ShieldMax);
+                drone.spawnTick = -1500;
             },
             defaultCompleteMode = ToilCompleteMode.Instant
         };

@@ -157,7 +157,7 @@ public class SkillObject : IExposable, IVerbOwner, ILoadReferenceable
         }
     }
 
-    public Command_SkillTarget SetCommand(Verb verb, SkillObject skill)
+    private Command_SkillTarget SetCommand(Verb verb, SkillObject skill)
     {
         verb.caster = parent.Wearer;
 

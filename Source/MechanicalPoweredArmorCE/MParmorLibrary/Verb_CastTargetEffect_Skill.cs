@@ -6,9 +6,9 @@ namespace MParmorLibrary;
 
 public class Verb_CastTargetEffect_Skill : Verb_CastBase
 {
-    public MechanicalArmorDef MPArmor => EquipmentSource.GetComp<CompMechanicalArmor>().MPArmor;
+    private MechanicalArmorDef MPArmor => EquipmentSource.GetComp<CompMechanicalArmor>().MPArmor;
 
-    public bool HaveCore
+    private bool HaveCore
     {
         get
         {

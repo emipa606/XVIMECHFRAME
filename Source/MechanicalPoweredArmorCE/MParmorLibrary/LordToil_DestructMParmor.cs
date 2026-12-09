@@ -8,7 +8,7 @@ namespace MParmorLibrary;
 
 public class LordToil_DestructMParmor : LordToil
 {
-    public LordToilData_DestructMParmor Data
+    private LordToilData_DestructMParmor Data
     {
         get
         {
@@ -55,7 +55,7 @@ public class LordToil_DestructMParmor : LordToil
         if (Data.target is not { Spawned: true })
         {
             list2.SortBy(x => ToolsLibrary.GetDistance(x.Position, Data.destructer.Position));
-            Data.target = list2.First();
+            Data.target = list2[0];
         }
 
         list.Remove(Data.destructer);

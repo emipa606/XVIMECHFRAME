@@ -8,8 +8,8 @@ namespace MParmorLibrary;
 
 public class JobGiver_AIFightMParmor : JobGiver_AIFightEnemies
 {
-    public bool needLOS;
-    public bool needReach;
+    private bool needLOS;
+    private bool needReach;
 
     public override ThinkNode DeepCopy(bool resolve = true)
     {

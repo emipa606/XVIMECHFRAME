@@ -6,7 +6,7 @@ namespace MParmorLibrary.Patches;
 [HarmonyPatch(typeof(Pawn), nameof(Pawn.TryStartAttack))]
 public static class Pawn_TryStartAttack
 {
-    private static bool Prefix(LocalTargetInfo targ, Pawn __instance, ref bool __result)
+    public static bool Prefix(LocalTargetInfo targ, Pawn __instance, ref bool __result)
     {
         if (!__instance.GetMParmorCore(out var core) || !core.AiTracker.IsActive)
         {

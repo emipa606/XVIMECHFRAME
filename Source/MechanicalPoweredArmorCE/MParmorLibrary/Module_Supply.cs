@@ -33,7 +33,7 @@ public class Module_Supply : Module
 
     public float PreparationPercentage => Preparation / 14.400001f;
 
-    public float PreparationByDay
+    private float PreparationByDay
     {
         get
         {

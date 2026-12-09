@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using Verse;
 
@@ -5,7 +6,7 @@ namespace MParmorLibrary;
 
 public class Module_SolarPower : Module
 {
-    public int RoofedCells
+    private int RoofedCells
     {
         get
         {
@@ -14,20 +15,14 @@ public class Module_SolarPower : Module
                 return int.MaxValue;
             }
 
-            var num = 0;
-            foreach (var item in ToolsLibrary.NineCellsField)
-            {
-                if (mParmorBuilding.Map.roofGrid.Roofed(item + mParmorBuilding.Position))
-                {
-                    num++;
-                }
-            }
+            var num = ToolsLibrary.NineCellsField.Count(item =>
+                mParmorBuilding.Map.roofGrid.Roofed(item + mParmorBuilding.Position));
 
             return num;
         }
     }
 
-    public float PowerOutput
+    private float PowerOutput
     {
         get
         {

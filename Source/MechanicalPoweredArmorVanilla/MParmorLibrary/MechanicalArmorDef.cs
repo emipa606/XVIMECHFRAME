@@ -8,11 +8,9 @@ namespace MParmorLibrary;
 
 public class MechanicalArmorDef : Def
 {
-    public static readonly Dictionary<MechanicalArmorDef, ThingDef> buildings =
-        new Dictionary<MechanicalArmorDef, ThingDef>();
+    public static readonly Dictionary<MechanicalArmorDef, ThingDef> buildings = new();
 
-    public static readonly Dictionary<RecipeDef, MechanicalArmorDef> recipes =
-        new Dictionary<RecipeDef, MechanicalArmorDef>();
+    public static readonly Dictionary<RecipeDef, MechanicalArmorDef> recipes = new();
 
     public readonly float moveSpeed = 4.5f;
 

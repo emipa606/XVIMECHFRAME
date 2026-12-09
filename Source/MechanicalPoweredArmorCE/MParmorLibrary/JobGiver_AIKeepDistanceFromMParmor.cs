@@ -1,3 +1,4 @@
+using System.Linq;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -6,7 +7,7 @@ namespace MParmorLibrary;
 
 public class JobGiver_AIKeepDistanceFromMParmor : ThinkNode_JobGiver
 {
-    public float distance;
+    private float distance;
 
     public override ThinkNode DeepCopy(bool resolve = true)
     {
@@ -23,11 +24,11 @@ public class JobGiver_AIKeepDistanceFromMParmor : ThinkNode_JobGiver
         }
 
         IntVec3? intVec = null;
-        foreach (var item in ToolsLibrary_MParmorOnly.GetMParmor(pawn.Map))
+        foreach (var item in ToolsLibrary_MParmorOnly.GetMParmor(pawn.Map).Select(item => item.Wearer.Position))
         {
-            if ((item.Wearer.Position - pawn.Position).LengthHorizontalSquared < distance * distance)
+            if ((item - pawn.Position).LengthHorizontalSquared < distance * distance)
             {
-                intVec = item.Wearer.Position;
+                intVec = item;
             }
         }
 

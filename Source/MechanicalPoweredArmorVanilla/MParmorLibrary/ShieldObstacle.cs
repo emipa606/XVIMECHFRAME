@@ -28,17 +28,13 @@ public class ShieldObstacle : Building
     protected override void Tick()
     {
         base.Tick();
-        if (holder != null && holder.parent.Wearer == null)
-        {
-            SheildBreak();
-        }
-        else if (Shield == 0f)
+        if (holder != null && holder.parent.Wearer == null || Shield == 0f)
         {
             SheildBreak();
         }
     }
 
-    public virtual void Hurt_Shield(DamageInfo dinfo)
+    protected virtual void Hurt_Shield(DamageInfo dinfo)
     {
         ShieldClass.Hurt_Shield(dinfo);
     }

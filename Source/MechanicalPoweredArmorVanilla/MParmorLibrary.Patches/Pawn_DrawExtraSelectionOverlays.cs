@@ -7,7 +7,7 @@ namespace MParmorLibrary.Patches;
 [HarmonyPatch(typeof(Pawn), nameof(Pawn.DrawExtraSelectionOverlays), [])]
 public static class Pawn_DrawExtraSelectionOverlays
 {
-    private static void Postfix(Pawn __instance)
+    public static void Postfix(Pawn __instance)
     {
         if (__instance.GetMParmorSelfDestruct())
         {

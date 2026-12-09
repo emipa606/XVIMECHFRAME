@@ -22,7 +22,7 @@ public class Verb_SpawnShield : Verb
             new Color(0.30980393f, 83f / 85f, 0.9372549f, 0.75f));
     }
 
-    public static List<IntVec3> GetShieldCells(Rot4 rotaion, IntVec3 center)
+    private static List<IntVec3> GetShieldCells(Rot4 rotaion, IntVec3 center)
     {
         if (rotaion == Rot4.East)
         {

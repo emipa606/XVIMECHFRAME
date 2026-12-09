@@ -11,7 +11,7 @@ namespace MParmorLibrary.Patches;
     typeof(Dictionary<string, string>), typeof(GameFont), typeof(bool), typeof(bool))]
 public static class GenMapUI_DrawPawnLabel
 {
-    private static void Postfix(Pawn pawn, Vector2 pos)
+    public static void Postfix(Pawn pawn, Vector2 pos)
     {
         if (pawn.apparel == null || pawn.apparel.WornApparel == null)
         {

@@ -6,7 +6,7 @@ namespace MParmorLibrary.SkillSystem;
 
 public class SkillObject : IExposable, IVerbOwner, ILoadReferenceable
 {
-    public int cantChargeTime;
+    private int cantChargeTime;
 
     public int energy;
     public int num = -1;
@@ -16,8 +16,6 @@ public class SkillObject : IExposable, IVerbOwner, ILoadReferenceable
     public Skill skill;
 
     public Thing thingHolder;
-
-    public VerbTracker verbTracker;
 
     public MParmorCore Core => parent.parent as MParmorCore;
 
@@ -56,7 +54,7 @@ public class SkillObject : IExposable, IVerbOwner, ILoadReferenceable
         return $"SkillObject_{parent.parent.ThingID}_{num}";
     }
 
-    public VerbTracker VerbTracker => verbTracker ?? (verbTracker = new VerbTracker(this));
+    public VerbTracker VerbTracker => field ?? (field = new VerbTracker(this));
 
     public List<VerbProperties> VerbProperties => [skill.verb];
 
@@ -157,7 +155,7 @@ public class SkillObject : IExposable, IVerbOwner, ILoadReferenceable
         }
     }
 
-    public Command_SkillTarget SetCommand(Verb verb, SkillObject skill)
+    private Command_SkillTarget SetCommand(Verb verb, SkillObject skill)
     {
         verb.caster = parent.Wearer;
 

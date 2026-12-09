@@ -6,17 +6,17 @@ namespace MParmorLibrary.SkillSystem;
 
 public class CompSkills : ThingComp
 {
-    public List<SkillObject> skills = [];
+    private List<SkillObject> skills = [];
 
     public Pawn Wearer => ParentHolder is not Pawn_ApparelTracker { pawn: var pawn } ? null : pawn;
 
     public MechanicalArmorDef MParmor => ((MParmorCore)parent).System;
 
-    public CompProperties_Skills Props => props as CompProperties_Skills;
+    private CompProperties_Skills Props => props as CompProperties_Skills;
 
     public MParmorCore Core => parent as MParmorCore;
 
-    public void ResetAllSkills()
+    private void ResetAllSkills()
     {
         skills.Clear();
         for (var i = 0; i < Props.skills.Count; i++)

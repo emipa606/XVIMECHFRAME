@@ -101,7 +101,7 @@ public class MParmorCore_Carrier : MParmorCore
         {
             if (dronesPosition[count].HasValue)
             {
-                yield return dronesPosition[count].Value;
+                yield return dronesPosition[count]!.Value;
             }
         }
     }
@@ -119,17 +119,18 @@ public class MParmorCore_Carrier : MParmorCore
         dronesPosition[2] = null;
         dronesPosition[0] = new Vector3((float)(Math.Sin(surroundAngle * (Math.PI / 180.0)) * 1.0), 0f,
             (float)(Math.Cos(surroundAngle * (Math.PI / 180.0)) * 1.0));
-        if (DronesCount == 2)
+        switch (DronesCount)
         {
-            dronesPosition[1] = new Vector3((float)(Math.Sin((surroundAngle + 180f) * (Math.PI / 180.0)) * 1.0), 0f,
-                (float)(Math.Cos((surroundAngle + 180f) * (Math.PI / 180.0)) * 1.0));
-        }
-        else if (DronesCount >= 3)
-        {
-            dronesPosition[1] = new Vector3((float)(Math.Sin((surroundAngle + 120f) * (Math.PI / 180.0)) * 1.0), 0f,
-                (float)(Math.Cos((surroundAngle + 120f) * (Math.PI / 180.0)) * 1.0));
-            dronesPosition[2] = new Vector3((float)(Math.Sin((surroundAngle + 240f) * (Math.PI / 180.0)) * 1.0), 0f,
-                (float)(Math.Cos((surroundAngle + 240f) * (Math.PI / 180.0)) * 1.0));
+            case 2:
+                dronesPosition[1] = new Vector3((float)(Math.Sin((surroundAngle + 180f) * (Math.PI / 180.0)) * 1.0), 0f,
+                    (float)(Math.Cos((surroundAngle + 180f) * (Math.PI / 180.0)) * 1.0));
+                break;
+            case >= 3:
+                dronesPosition[1] = new Vector3((float)(Math.Sin((surroundAngle + 120f) * (Math.PI / 180.0)) * 1.0), 0f,
+                    (float)(Math.Cos((surroundAngle + 120f) * (Math.PI / 180.0)) * 1.0));
+                dronesPosition[2] = new Vector3((float)(Math.Sin((surroundAngle + 240f) * (Math.PI / 180.0)) * 1.0), 0f,
+                    (float)(Math.Cos((surroundAngle + 240f) * (Math.PI / 180.0)) * 1.0));
+                break;
         }
     }
 

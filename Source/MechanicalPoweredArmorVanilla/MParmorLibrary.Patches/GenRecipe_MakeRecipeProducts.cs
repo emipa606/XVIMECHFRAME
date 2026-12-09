@@ -10,7 +10,7 @@ namespace MParmorLibrary.Patches;
     typeof(Thing), typeof(IBillGiver), typeof(Precept_ThingStyle), typeof(ThingStyleDef), typeof(int?))]
 public static class GenRecipe_MakeRecipeProducts
 {
-    private static void Prefix(RecipeDef recipeDef, IBillGiver billGiver, Pawn worker, List<Thing> ingredients)
+    public static void Prefix(RecipeDef recipeDef, IBillGiver billGiver, Pawn worker, List<Thing> ingredients)
     {
         if (billGiver is Building_WorkTableWithActions building_WorkTableWithActions)
         {

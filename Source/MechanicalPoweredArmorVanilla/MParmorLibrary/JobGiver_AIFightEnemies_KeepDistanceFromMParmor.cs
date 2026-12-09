@@ -6,7 +6,7 @@ namespace MParmorLibrary;
 
 public class JobGiver_AIFightEnemies_KeepDistanceFromMParmor : JobGiver_AIFightEnemies
 {
-    public float distance;
+    private float distance;
 
     public override ThinkNode DeepCopy(bool resolve = true)
     {

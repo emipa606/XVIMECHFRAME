@@ -5,7 +5,7 @@ namespace MParmorLibrary;
 
 public class JobDriver_ReturnToPit : JobDriver
 {
-    protected Building_FabricationPit Target => job.targetA.Thing as Building_FabricationPit;
+    private Building_FabricationPit Target => job.targetA.Thing as Building_FabricationPit;
 
     public override bool TryMakePreToilReservations(bool errorOnFailed)
     {

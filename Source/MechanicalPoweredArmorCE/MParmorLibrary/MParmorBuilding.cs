@@ -10,7 +10,7 @@ public class MParmorBuilding : Building_WorkTable, IMParmorInstance
 {
     public static List<MParmorBuilding> Cache = [];
 
-    public CompMParmorBuilding comp;
+    private CompMParmorBuilding comp;
 
     private MParmorT_HealthTracker healthTracker;
 

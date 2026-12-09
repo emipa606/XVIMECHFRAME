@@ -7,7 +7,7 @@ public class MParmorT_PowerTracker(IMParmorInstance instance) : IExposable
     private int batteryLevel;
     public IMParmorInstance instance = instance;
 
-    public int BatteryCapacity =>
+    private int BatteryCapacity =>
         instance.ModulesTracker.TryGetModule("Module_LargeBattery", out Module_LargeBattery module)
             ? module.Battery
             : 200000;

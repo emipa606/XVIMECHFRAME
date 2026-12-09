@@ -13,9 +13,9 @@ public class JobDriver_DestructMParmor : JobDriver
 
     private int workLeft;
 
-    protected Thing Target => job.targetA.Thing;
+    private Thing Target => job.targetA.Thing;
 
-    protected Building Building => (Building)Target.GetInnerIfMinified();
+    private Building Building => (Building)Target.GetInnerIfMinified();
 
     public override bool TryMakePreToilReservations(bool errorOnFailed)
     {

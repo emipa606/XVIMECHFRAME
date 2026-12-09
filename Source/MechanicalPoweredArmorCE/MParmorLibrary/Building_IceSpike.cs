@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -85,12 +86,9 @@ public class Building_IceSpike : Building
     private void Active()
     {
         var list = new List<Thing>();
-        foreach (var thing2 in Position.GetThingList(Map))
+        foreach (var thing2 in Position.GetThingList(Map).Where(CheckTarget))
         {
-            if (CheckTarget(thing2))
-            {
-                list.Add(thing2);
-            }
+            list.Add(thing2);
         }
 
         while (list.Count > 0)

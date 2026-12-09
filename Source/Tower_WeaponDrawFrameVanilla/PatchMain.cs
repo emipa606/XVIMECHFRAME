@@ -1,13 +1,11 @@
 using System.Reflection;
 using HarmonyLib;
-using JetBrains.Annotations;
 using Verse;
 
 namespace Tower_WeaponDrawFrame;
 
-[UsedImplicitly]
 [StaticConstructorOnStartup]
-public class PatchMain
+public static class PatchMain
 {
     static PatchMain()
     {

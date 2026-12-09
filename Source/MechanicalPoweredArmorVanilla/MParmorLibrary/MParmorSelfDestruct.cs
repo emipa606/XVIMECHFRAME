@@ -8,7 +8,7 @@ namespace MParmorLibrary;
 
 public class MParmorSelfDestruct : Apparel
 {
-    public static readonly int wickTick = 90;
+    private static readonly int wickTick = 90;
 
     public int energy;
 
@@ -17,7 +17,7 @@ public class MParmorSelfDestruct : Apparel
     public int stabilityMax = 600;
     public MechanicalArmorDef system;
 
-    protected Sustainer wickSoundSustainer;
+    private Sustainer wickSoundSustainer;
 
     public bool ForceDraft => true;
 

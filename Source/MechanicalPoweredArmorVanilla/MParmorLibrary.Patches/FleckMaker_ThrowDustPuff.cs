@@ -9,7 +9,7 @@ public static class FleckMaker_ThrowDustPuff
 {
     internal static bool throwPuff = true;
 
-    private static bool Prefix()
+    public static bool Prefix()
     {
         return throwPuff;
     }

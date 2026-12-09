@@ -7,7 +7,7 @@ namespace MParmorLibrary.Patches;
 [HarmonyPatch(typeof(ThingWithComps), nameof(ThingWithComps.DeSpawn), typeof(DestroyMode))]
 public static class ThingWithComps_DeSpawn
 {
-    private static void Postfix(ThingWithComps __instance)
+    public static void Postfix(ThingWithComps __instance)
     {
         if (__instance is Projectile item)
         {

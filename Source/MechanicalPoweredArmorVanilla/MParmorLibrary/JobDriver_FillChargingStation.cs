@@ -5,9 +5,9 @@ namespace MParmorLibrary;
 
 public class JobDriver_FillChargingStation : JobDriver
 {
-    protected Building_ChargingStation ChargingStation => (Building_ChargingStation)job.GetTarget(TargetIndex.A).Thing;
+    private Building_ChargingStation ChargingStation => (Building_ChargingStation)job.GetTarget(TargetIndex.A).Thing;
 
-    protected PowerCell Battery => job.GetTarget(TargetIndex.B).Thing as PowerCell;
+    private PowerCell Battery => job.GetTarget(TargetIndex.B).Thing as PowerCell;
 
     public override bool TryMakePreToilReservations(bool errorOnFailed)
     {

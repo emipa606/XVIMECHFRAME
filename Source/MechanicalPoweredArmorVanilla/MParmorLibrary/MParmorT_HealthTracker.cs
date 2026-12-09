@@ -21,7 +21,7 @@ public class MParmorT_HealthTracker(IMParmorInstance instance) : IExposable
 
     private int superShieldTime;
 
-    public Thing Thing
+    private Thing Thing
     {
         get
         {
@@ -34,7 +34,7 @@ public class MParmorT_HealthTracker(IMParmorInstance instance) : IExposable
         }
     }
 
-    public MechanicalArmorDef System => instance.System;
+    private MechanicalArmorDef System => instance.System;
 
     public float MachineMax => System.machine;
 
@@ -78,9 +78,9 @@ public class MParmorT_HealthTracker(IMParmorInstance instance) : IExposable
 
     public int ShieldRecoveryCD => System.shieldRecoveryCD;
 
-    public int ShieldBrokenCD => System.shieldBrokenCD;
+    private int ShieldBrokenCD => System.shieldBrokenCD;
 
-    public float ShieldRecovery => System.shieldRecovery;
+    private float ShieldRecovery => System.shieldRecovery;
 
     public int ShieldRecoveryCDInt => shieldRecoveryCDInt;
 
@@ -92,7 +92,7 @@ public class MParmorT_HealthTracker(IMParmorInstance instance) : IExposable
 
     public int HurtShield { get; private set; }
 
-    public int SuperShieldTime => superShieldTime;
+    private int SuperShieldTime => superShieldTime;
 
     public void ExposeData()
     {
@@ -138,7 +138,7 @@ public class MParmorT_HealthTracker(IMParmorInstance instance) : IExposable
         return 0f;
     }
 
-    public void Hurt_Shield(DamageInfo dinfo)
+    private void Hurt_Shield(DamageInfo dinfo)
     {
         if (dinfo.Weapon != null && DataLibraryInstance.DataLibrary.weaponDef_AntiShield.Contains(dinfo.Weapon))
         {
@@ -246,12 +246,12 @@ public class MParmorT_HealthTracker(IMParmorInstance instance) : IExposable
         }
     }
 
-    public void SheildBreak()
+    private void SheildBreak()
     {
         shieldRecoveryCDInt = ShieldBrokenCD;
     }
 
-    public void Hurt_Machine(DamageInfo dinfo)
+    private void Hurt_Machine(DamageInfo dinfo)
     {
         if (dinfo.Weapon != null && DataLibraryInstance.DataLibrary.weaponDef_AntiMachine.Contains(dinfo.Weapon))
         {

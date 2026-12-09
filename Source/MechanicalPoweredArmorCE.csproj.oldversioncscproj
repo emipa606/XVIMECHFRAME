@@ -1,14 +1,17 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <OutputPath>..\..\1.6\CombatExtended\Assemblies</OutputPath>
+    <OutputPath>..\..\CE\1.6\Assemblies</OutputPath>
     <AssemblyName>MechanicalPoweredArmor</AssemblyName>
     <TargetFramework>net48</TargetFramework>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
     <DebugType>None</DebugType>
     <LangVersion>latest</LangVersion>
-    <FileVersion>1.6.0</FileVersion>
+    <FileVersion>1.6.5</FileVersion>
+    <AssemblyVersion>1.6</AssemblyVersion>
+    <Product>XVI-MECHFRAME (Continued)</Product>
+    <Copyright>© andery233xj[旋风] 2026 - MIT License</Copyright>
+    <Nullable>warnings</Nullable>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Krafs.Rimworld.Ref">

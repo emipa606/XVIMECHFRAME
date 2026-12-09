@@ -10,9 +10,9 @@ namespace MParmorLibrary;
 public class Wall_DescendingWall : Building
 {
     public static List<Wall_DescendingWall> instances = [];
-    public bool isSelectored;
+    private bool isSelectored;
 
-    public bool IsDescending => def == ThingDefOf.XFMParmor_DescendingWall_Descending;
+    private bool IsDescending => def == ThingDefOf.XFMParmor_DescendingWall_Descending;
 
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {

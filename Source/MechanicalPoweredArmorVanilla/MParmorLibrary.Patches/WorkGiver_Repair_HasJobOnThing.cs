@@ -8,7 +8,7 @@ namespace MParmorLibrary.Patches;
     typeof(bool))]
 public static class WorkGiver_Repair_HasJobOnThing
 {
-    private static void Postfix(ref bool __result, Thing t)
+    public static void Postfix(ref bool __result, Thing t)
     {
         if (t is Wall_SelfRepairing { NotAllowFix: not false })
         {

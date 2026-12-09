@@ -6,7 +6,7 @@ namespace MParmorLibrary;
 
 public class LordJob_AntiMParmor : LordJob
 {
-    public bool ready;
+    private bool ready;
 
     public override bool GuiltyOnDowned => true;
 

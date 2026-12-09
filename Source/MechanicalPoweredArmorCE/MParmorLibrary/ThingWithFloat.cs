@@ -10,24 +10,19 @@ public class ThingWithFloat(Thing thing, float floatValue) : IComparable
 
     public float Distance => (float)Math.Sqrt(floatValue);
 
-    public int CompareTo(object value)
+    public int CompareTo(object obj)
     {
-        if (value == null)
+        switch (obj)
         {
-            return 1;
+            case null:
+                return 1;
+            case float value2:
+                return CompareTo(value2);
+            case ThingWithFloat thingWithFloat:
+                return CompareTo(thingWithFloat.floatValue);
+            default:
+                return 0;
         }
-
-        if (value is float value2)
-        {
-            return CompareTo(value2);
-        }
-
-        if (value is ThingWithFloat thingWithFloat)
-        {
-            return CompareTo(thingWithFloat.floatValue);
-        }
-
-        return 0;
     }
 
     private int CompareTo(float value)

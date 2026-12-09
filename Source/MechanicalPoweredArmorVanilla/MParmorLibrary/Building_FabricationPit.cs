@@ -16,11 +16,11 @@ public class Building_FabricationPit : Building_WorkTableWithActions, IChargingE
 
     private CompPowerTrader compPower;
 
-    public int fabricationTimeLate;
+    private int fabricationTimeLate;
 
     private MParmorBuilding mParmor;
 
-    public MechanicalArmorDef productionMParmor;
+    private MechanicalArmorDef productionMParmor;
 
     private RecipeDef recipeDef;
 

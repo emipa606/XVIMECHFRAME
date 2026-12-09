@@ -7,8 +7,8 @@ namespace MParmorLibrary;
 
 public class JobGiver_AIFightMParmor_FollowSecond : JobGiver_AIFightEnemiesFollowSecocnd
 {
-    public bool needLOS;
-    public bool needReach;
+    protected bool needLOS;
+    protected bool needReach;
 
     public override ThinkNode DeepCopy(bool resolve = true)
     {
@@ -21,13 +21,11 @@ public class JobGiver_AIFightMParmor_FollowSecond : JobGiver_AIFightEnemiesFollo
     protected override Thing FindAttackTarget(Pawn pawn)
     {
         var list = new List<Thing>();
-        foreach (var item in ToolsLibrary_MParmorOnly.GetMParmor(pawn.Map))
+        foreach (var item in ToolsLibrary_MParmorOnly.GetMParmor(pawn.Map).Where(item =>
+                     !needLOS || pawn.CanSee(item.ThingFixed) && !needReach ||
+                     pawn.CanReach(item.ThingFixed, PathEndMode.Touch, Danger.Some)))
         {
-            if (!needLOS || pawn.CanSee(item.ThingFixed) && !needReach ||
-                pawn.CanReach(item.ThingFixed, PathEndMode.Touch, Danger.Some))
-            {
-                list.Add(item.ThingFixed);
-            }
+            list.Add(item.ThingFixed);
         }
 
         if (!list.Any())
@@ -36,6 +34,6 @@ public class JobGiver_AIFightMParmor_FollowSecond : JobGiver_AIFightEnemiesFollo
         }
 
         list.SortBy(x => ToolsLibrary.GetDistance(x.Position, pawn.Position));
-        return list.First();
+        return list[0];
     }
 }

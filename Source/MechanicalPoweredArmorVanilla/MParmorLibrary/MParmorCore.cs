@@ -16,7 +16,7 @@ public class MParmorCore : Apparel, IMParmorInstance
     private MParmorT_AITracker aiTracker;
 
     private MParmorT_HealthTracker healthTracker;
-    public bool isDraftBefore = true;
+    private bool isDraftBefore = true;
 
     public bool isNaturallySpawned = true;
 
@@ -139,7 +139,7 @@ public class MParmorCore : Apparel, IMParmorInstance
         returnNow = false;
     }
 
-    public bool StateControl()
+    private bool StateControl()
     {
         if (Wearer.InMentalState)
         {
@@ -164,7 +164,7 @@ public class MParmorCore : Apparel, IMParmorInstance
         return true;
     }
 
-    public void DraftTick()
+    private void DraftTick()
     {
         if (Setting.Settings.forceDrafted && Find.TickManager.TicksGame % 60 == 0)
         {
@@ -186,13 +186,15 @@ public class MParmorCore : Apparel, IMParmorInstance
                 {
                     var job = JobMaker.MakeJob(JobDefOf.XFMParmor_Job_ReturnToPit, thing, -1, true);
                     Wearer.jobs.TryTakeOrderedJob(job, JobTag.Misc);
-                    goto IL_0186;
+                    isDraftBefore = false;
+                    return;
                 }
             }
 
             Messages.Message("XFMParmor_MParmorCore_DraftTick".Translate(Wearer.LabelCap), Wearer,
                 MessageTypeDefOf.RejectInput, false);
-            goto IL_0186;
+            isDraftBefore = false;
+            return;
         }
 
         if (!isDraftBefore && Wearer.Drafted)
@@ -200,9 +202,6 @@ public class MParmorCore : Apparel, IMParmorInstance
             isDraftBefore = true;
         }
 
-        return;
-        IL_0186:
-        isDraftBefore = false;
         return;
 
         bool validator(Thing x)

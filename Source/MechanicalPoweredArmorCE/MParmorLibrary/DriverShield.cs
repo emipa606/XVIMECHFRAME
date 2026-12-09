@@ -9,9 +9,9 @@ namespace MParmorLibrary;
 [StaticConstructorOnStartup]
 public class DriverShield : Apparel, IAntiSuppressable
 {
-    public float shield;
+    private float shield;
 
-    public float shieldMax;
+    private float shieldMax;
 
     public DriverShield()
     {

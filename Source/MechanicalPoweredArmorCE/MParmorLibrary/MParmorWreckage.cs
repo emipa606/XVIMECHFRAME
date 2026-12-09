@@ -7,7 +7,7 @@ namespace MParmorLibrary;
 
 public class MParmorWreckage : Building
 {
-    public static readonly int wickTick = 90;
+    private static readonly int wickTick = 90;
 
     public static readonly float radius = 24.9f;
 
@@ -20,9 +20,9 @@ public class MParmorWreckage : Building
     public int stabilityMax = 600;
     public MechanicalArmorDef system;
 
-    protected Sustainer wickSoundSustainer;
+    private Sustainer wickSoundSustainer;
 
-    public bool IsMisc => def == ThingDefOf.XFMParmor_Wreckage_Misc || def == ThingDefOf.XFMParmor_Wreckage_OutQuest;
+    private bool IsMisc => def == ThingDefOf.XFMParmor_Wreckage_Misc || def == ThingDefOf.XFMParmor_Wreckage_OutQuest;
 
     public override void DrawExtraSelectionOverlays()
     {
@@ -63,7 +63,7 @@ public class MParmorWreckage : Building
         SelfDestruct();
     }
 
-    public void SelfDestruct()
+    private void SelfDestruct()
     {
         GenExplosion.DoExplosion(Position, Map, radius, DamageDefOf.MParmor_SlefDestructBomb, driver, 200, 70f,
             RimWorld.DamageDefOf.Bomb.soundExplosion, null, null, null, null, 0f, 1, null, null, 0);

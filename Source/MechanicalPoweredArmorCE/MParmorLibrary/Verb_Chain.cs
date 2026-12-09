@@ -6,7 +6,7 @@ namespace MParmorLibrary;
 
 public class Verb_Chain : Verb
 {
-    public static readonly List<Thing> targetsChain = [];
+    private static readonly List<Thing> targetsChain = [];
 
     protected override bool TryCastShot()
     {
@@ -39,11 +39,7 @@ public class Verb_Chain : Verb
                     continue;
                 }
 
-                if (thingWithFloat == null)
-                {
-                    thingWithFloat = new ThingWithFloat(primedTarget, distance);
-                }
-                else if (thingWithFloat.floatValue > distance)
+                if (thingWithFloat == null || thingWithFloat.floatValue > distance)
                 {
                     thingWithFloat = new ThingWithFloat(primedTarget, distance);
                 }

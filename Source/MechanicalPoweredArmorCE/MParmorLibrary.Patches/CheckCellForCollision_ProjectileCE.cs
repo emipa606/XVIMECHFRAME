@@ -8,7 +8,7 @@ namespace MParmorLibrary.Patches;
 [HarmonyPatch(typeof(ProjectileCE), "CheckCellForCollision", typeof(IntVec3))]
 public static class CheckCellForCollision_ProjectileCE
 {
-    private static bool Prefix(ProjectileCE __instance, IntVec3 cell, ref bool __result)
+    public static bool Prefix(ProjectileCE __instance, IntVec3 cell, ref bool __result)
     {
         IEnumerable<IIntercept> enumerable = Intercepts.intercepts.TryGetValue(__instance.Map);
         foreach (var item in enumerable ?? [])

@@ -25,13 +25,11 @@ public class Hediff_Freeze : HediffWithComps
 
     private void Spread()
     {
-        foreach (var item in (pawn.Corpse == null ? pawn.Map : pawn.Corpse.Map).mapPawns.AllPawnsSpawned)
+        foreach (var item in (pawn.Corpse == null ? pawn.Map : pawn.Corpse.Map).mapPawns.AllPawnsSpawned.Where(item =>
+                     item.Position.InHorDistOf(pawn.Corpse?.Position ?? pawn.Position, 1.5f) &&
+                     !pawn.Faction.HostileTo(item.Faction)))
         {
-            if (item.Position.InHorDistOf(pawn.Corpse?.Position ?? pawn.Position, 1.5f) &&
-                !pawn.Faction.HostileTo(item.Faction))
-            {
-                HealthUtility.AdjustSeverity(item, def, 1f);
-            }
+            HealthUtility.AdjustSeverity(item, def, 1f);
         }
     }
 

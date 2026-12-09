@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using RimWorld;
 using UnityEngine;
@@ -14,12 +15,10 @@ public static class DefGenerator_NoStaticConstructor
         var named = DefDatabase<WorkGiverDef>.GetNamed("XFMParmor_WorkInMParmor");
         named.fixedBillGiverDefs = [];
         var list = new List<RecipeDef>();
-        foreach (var item in DefDatabase<RecipeDef>.AllDefsListForReading)
+        foreach (var item in DefDatabase<RecipeDef>.AllDefsListForReading.Where(item =>
+                     item.Worker is RecipeWorker_Maintain))
         {
-            if (item.Worker is RecipeWorker_Maintain)
-            {
-                list.Add(item);
-            }
+            list.Add(item);
         }
 
         foreach (var building in MechanicalArmorDef.buildings)

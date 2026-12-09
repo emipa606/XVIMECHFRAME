@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using Verse;
 using Verse.AI;
 
@@ -29,7 +28,7 @@ public class JobGiver_AIFightMParmor_FollowSecond_AntiShield : JobGiver_AIFightM
         if (list2.Any())
         {
             list2.SortBy(x => 0f - x.HealthTracker.Shield);
-            return list2.First().Wearer;
+            return list2[0].Wearer;
         }
 
         if (!list.Any())
@@ -38,6 +37,6 @@ public class JobGiver_AIFightMParmor_FollowSecond_AntiShield : JobGiver_AIFightM
         }
 
         list.SortBy(x => ToolsLibrary.GetDistance(x.Position, pawn.Position));
-        return list.First();
+        return list[0];
     }
 }

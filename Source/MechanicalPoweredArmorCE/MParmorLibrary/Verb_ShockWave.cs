@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using MParmorLibrary.SkillSystem;
 using RimWorld;
 using UnityEngine;
@@ -24,13 +25,11 @@ public class Verb_ShockWave : Verb
         var skillObject = DirectOwner as SkillObject;
         skillObject?.UsedOnce();
         var list = new List<Pawn>();
-        foreach (var item in CasterPawn.Map.mapPawns.AllPawnsSpawned)
+        foreach (var item in CasterPawn.Map.mapPawns.AllPawnsSpawned.Where(item =>
+                     item.Position.InHorDistOf(CasterPawn.Position, EffectiveRange) &&
+                     ToolsLibrary_MParmorOnly.IsUnfriendly(CasterPawn, item)))
         {
-            if (item.Position.InHorDistOf(CasterPawn.Position, EffectiveRange) &&
-                ToolsLibrary_MParmorOnly.IsUnfriendly(CasterPawn, item))
-            {
-                list.Add(item);
-            }
+            list.Add(item);
         }
 
         if (list.Count > 0)

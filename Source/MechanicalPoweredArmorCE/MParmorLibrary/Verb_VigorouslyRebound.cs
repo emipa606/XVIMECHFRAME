@@ -5,9 +5,9 @@ namespace MParmorLibrary;
 
 public class Verb_VigorouslyRebound : Verb
 {
-    public SkillObject Skill => DirectOwner as SkillObject;
+    private SkillObject Skill => DirectOwner as SkillObject;
 
-    public MParmorCore_Red Core => Skill.parent.parent as MParmorCore_Red;
+    private MParmorCore_Red Core => Skill.parent.parent as MParmorCore_Red;
 
     protected override bool TryCastShot()
     {
